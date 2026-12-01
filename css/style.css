@@ -936,3 +936,9 @@ html[data-invite="online"] #open-btn.seal3{background-image:url("../assets/envel
 /* 「請往下滑」可點擊，平滑捲到婚禮資訊 */
 a.hero-band{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 a.hero-band:active{filter:brightness(1.12)}
+
+/* back to top：滑到最下面時出現在左下角，樣式跟音樂按鈕一致 */
+#top-btn{position:fixed;left:14px;bottom:14px;z-index:50;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--brown);background:rgba(244,238,224,.94);color:var(--olive);font-size:18px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility .3s}
+#top-btn.show{opacity:1;visibility:visible;transform:none}
+#top-btn:active{transform:translateY(2px)}

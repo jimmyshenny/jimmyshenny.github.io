@@ -26,7 +26,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-<link rel="stylesheet" href="css/style.css?v=82">
+<link rel="stylesheet" href="css/style.css?v=83">
 </head>
 <body class="locked">
 
@@ -357,6 +357,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 </main>
 
 <button id="music-btn" type="button" aria-label="播放或暫停背景音樂" hidden><i class="fa-solid fa-music"></i></button>
+<button id="top-btn" type="button" aria-label="回到最上面 Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 <audio id="bgm" src="assets/music/bgm.mp3" loop preload="none"></audio>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -376,6 +377,25 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   });
+})();
+</script>
+<script>
+/* 滑到最下面時顯示左下角「回到最上面」按鈕 */
+(function () {
+  var btn = document.getElementById("top-btn");
+  if (!btn) return;
+  function check() {
+    var doc = document.documentElement;
+    var nearBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 120;
+    btn.classList.toggle("show", nearBottom && window.scrollY > 200);
+  }
+  window.addEventListener("scroll", check, { passive: true });
+  window.addEventListener("resize", check);
+  btn.addEventListener("click", function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+  check();
 })();
 </script>
 </body>
