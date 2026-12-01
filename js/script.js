@@ -32,6 +32,9 @@ const $ = (s) => document.querySelector(s);
    online：只邀請線上參加（顯示 Zoom、隱藏地點與 Find Us） */
 const _inv = (new URLSearchParams(location.search).get("invite") || "").toLowerCase();
 const INVITE = _inv === "online" || _inv === "feast" ? _inv : "ceremony";
+/* 語言：中文 zh／英文 en（由 index.html 設定 <html data-lang>） */
+const isEN = () => document.documentElement.getAttribute("data-lang") === "en";
+const T = (zh, en) => (isEN() ? en : zh);
 
 /* Zoom 資訊：請在這裡填寫；留空的欄位會顯示「將於婚禮前提供」 */
 const ZOOM = { url: "", id: "", passcode: "" };
@@ -46,22 +49,23 @@ function fillZoom(box) {
   box.textContent = "";
   const add = (label, val, href) => {
     const p = document.createElement("p");
-    p.append(label + "：");
+    p.append(label + T("：", ": "));
     if (href) { const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = val; p.append(a); }
     else p.append(val);
     box.appendChild(p);
   };
   if (!ZOOM.url && !ZOOM.id) {
     const p = document.createElement("p");
-    p.textContent = "Zoom 連結將於婚禮前提供給你";
+    p.textContent = T("Zoom 連結將於婚禮前提供給你", "We'll send you the Zoom link before the wedding.");
     box.appendChild(p);
     return;
   }
-  if (ZOOM.url) add("連結 Link", ZOOM.url.replace(/^https?:\/\//, ""), ZOOM.url);
-  if (ZOOM.id) add("會議 ID", ZOOM.id);
-  if (ZOOM.passcode) add("密碼 Passcode", ZOOM.passcode);
+  if (ZOOM.url) add(T("連結", "Link"), ZOOM.url.replace(/^https?:\/\//, ""), ZOOM.url);
+  if (ZOOM.id) add(T("會議 ID", "Meeting ID"), ZOOM.id);
+  if (ZOOM.passcode) add(T("密碼", "Passcode"), ZOOM.passcode);
 }
 document.querySelectorAll("[data-zoom]").forEach(fillZoom);
+document.addEventListener("langchange", () => document.querySelectorAll("[data-zoom]").forEach(fillZoom));
 const zoomText = () => [ZOOM.url && "Zoom: " + ZOOM.url, ZOOM.id && "ID: " + ZOOM.id, ZOOM.passcode && "Passcode: " + ZOOM.passcode].filter(Boolean).join(" ");
 
 function toast(msg) {
@@ -203,11 +207,8 @@ const RSVP_SUB = {
   const review = $("#rsvp-review"), done = $("#rsvp-done");
   const optOf = (v) => opts.find((o) => o.v === v);
   const subBox = $("#rsvp-sub");
-  subBox.textContent = RSVP_SUB[INVITE][0];
-  const subEn = document.createElement("span");
-  subEn.className = "sub-en";
-  subEn.textContent = RSVP_SUB[INVITE][1];
-  subBox.appendChild(subEn);
+  const setSub = () => { subBox.textContent = T(RSVP_SUB[INVITE][0], RSVP_SUB[INVITE][1]); };
+  setSub();
   const notesZh = $("#notes-zh");
 
   /* 出席選項 */
@@ -218,7 +219,7 @@ const RSVP_SUB = {
     const inp = document.createElement("input");
     inp.type = "radio"; inp.name = "join"; inp.value = o.v;
     const b = document.createElement("b"); b.textContent = o.en;
-    const sp = document.createElement("span"); sp.textContent = o.zh;
+    const sp = document.createElement("span"); sp.className = "l-zh"; sp.textContent = o.zh;
     lab.append(inp, b, sp);
     box.appendChild(lab);
   });
@@ -247,7 +248,7 @@ const RSVP_SUB = {
     countFld.hidden = !inPerson();
     rideFld.hidden = !(INVITE === "feast" && st.join === "both");
     compFld.hidden = !(inPerson() && st.count > 1);
-    notesZh.textContent = INVITE === "feast" && st.join === "both" ? "想和我們說的話（飲食需求）" : "想和我們說的話";
+    notesZh.textContent = INVITE === "feast" && st.join === "both" ? T("想和我們說的話（飲食需求）", "Any dietary needs?") : T("想和我們說的話", "");
   };
 
   form.addEventListener("change", (e) => {
@@ -279,9 +280,9 @@ const RSVP_SUB = {
     const v = data();
     let first = null;
     ["name", "join", "ride"].forEach((k) => setErr(k, ""));
-    if (!v.name) { setErr("name", "請填寫姓名 Please enter your name"); first = first || $("#rsvp-name"); }
-    if (!v.join) { setErr("join", "請選擇是否出席 Please choose one"); first = first || form.querySelector(".opts"); }
-    if (!rideFld.hidden && !v.ride) { setErr("ride", "請選擇 Please choose one"); first = first || $("#ride-chips"); }
+    if (!v.name) { setErr("name", T("請填寫姓名", "Please enter your name")); first = first || $("#rsvp-name"); }
+    if (!v.join) { setErr("join", T("請選擇是否出席", "Please choose one")); first = first || form.querySelector(".opts"); }
+    if (!rideFld.hidden && !v.ride) { setErr("ride", T("請選擇一項", "Please choose one")); first = first || $("#ride-chips"); }
     if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
     return !first;
   }
@@ -298,14 +299,22 @@ const RSVP_SUB = {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!validate()) return;
+    renderReview();
+    $("#send-err").textContent = "";
+    show("review");
+  });
+
+  function renderReview() {
     const v = data();
     const o = optOf(v.join);
-    const rows = [["NAME 姓名", v.name], ["RSVP 是否出席", o.en + " " + o.zh]];
-    if (v.join === "both" || v.join === "onsite") rows.push(["GUESTS 出席人數", String(v.count)]);
-    if (v.comp) rows.push(["COMPANIONS 同行者", v.comp]);
-    if (v.ride) rows.push(["TRANSPORT 交通協調", v.ride]);
-    if (v.contact) rows.push(["CONTACT 聯絡方式", v.contact]);
-    if (v.note) rows.push(["NOTES 想和我們說的話", v.note]);
+    if (!o) return;
+    const RIDE_EN = { "需要": "Yes, please", "不需要": "No, thanks" };
+    const rows = [[T("NAME 姓名", "NAME"), v.name], [T("RSVP 是否出席", "RSVP"), T(o.en + " " + o.zh, o.en)]];
+    if (v.join === "both" || v.join === "onsite") rows.push([T("GUESTS 出席人數", "GUESTS"), String(v.count)]);
+    if (v.comp) rows.push([T("COMPANIONS 同行者", "COMPANIONS"), v.comp]);
+    if (v.ride) rows.push([T("TRANSPORT 交通協調", "TRANSPORT"), T(v.ride, RIDE_EN[v.ride] || v.ride)]);
+    if (v.contact) rows.push([T("CONTACT 聯絡方式", "CONTACT"), v.contact]);
+    if (v.note) rows.push([T("NOTES 想和我們說的話", "NOTES"), v.note]);
     const dl = $("#review-list");
     dl.textContent = "";
     rows.forEach(([k, val]) => {
@@ -313,8 +322,15 @@ const RSVP_SUB = {
       const dd = document.createElement("dd"); dd.textContent = val;
       dl.append(dt, dd);
     });
+  }
+
+  /* 切換語言時：重寫說明、備註標題、確認清單，清掉舊的錯誤訊息 */
+  document.addEventListener("langchange", () => {
+    setSub();
+    refresh();
+    ["name", "join", "ride"].forEach((k) => setErr(k, ""));
     $("#send-err").textContent = "";
-    show("review");
+    if (!review.hidden) renderReview();
   });
 
   $("#btn-edit").addEventListener("click", () => show("form"));
@@ -367,10 +383,10 @@ const RSVP_SUB = {
       $("#done-zoom").hidden = v.join !== "online";
       show("done");
     } catch (e2) {
-      err.textContent = "送出失敗，請檢查網路後再試一次";
+      err.textContent = T("送出失敗，請檢查網路後再試一次", "Couldn't send. Please check your connection and try again.");
     }
     btn.disabled = false;
-    btn.textContent = "CONFIRM · 確認送出";
+    btn.innerHTML = 'CONFIRM<span class="l-zh"> · 確認送出</span>';
   });
 
   $("#btn-again").addEventListener("click", () => {
@@ -413,11 +429,11 @@ $("#photo-input").addEventListener("change", async (e) => {
   const files = Array.from(e.target.files);
   if (!files.length) return;
   const btn = $("#upload-btn");
-  const label = btn.textContent;
+  const label = btn.innerHTML;
   btn.disabled = true;
   let ok = 0;
   for (let i = 0; i < files.length; i++) {
-    btn.textContent = `上傳中 ${i + 1} / ${files.length}…`;
+    btn.textContent = T(`上傳中 ${i + 1} / ${files.length}…`, `Uploading ${i + 1} / ${files.length}…`);
     try {
       const data = await compressImage(files[i]);
       const res = await fetch(PHOTO_UPLOAD_SCRIPT_URL, {
@@ -430,9 +446,9 @@ $("#photo-input").addEventListener("change", async (e) => {
     } catch (err) { /* 略過失敗的單張 */ }
   }
   btn.disabled = false;
-  btn.textContent = label;
+  btn.innerHTML = label;
   e.target.value = "";
-  toast(ok === files.length ? `已上傳 ${ok} 張，謝謝你！` : `成功 ${ok} / ${files.length} 張，失敗的請再試一次`);
+  toast(ok === files.length ? T(`已上傳 ${ok} 張，謝謝你！`, `${ok} photo(s) uploaded. Thank you!`) : T(`成功 ${ok} / ${files.length} 張，失敗的請再試一次`, `${ok} of ${files.length} uploaded. Please try the others again.`));
 });
 
 /* ===== 相簿 / 動畫套件 ===== */
@@ -472,6 +488,11 @@ if (window.GLightbox) {
 if (window.AOS) AOS.init({ duration: 800, once: true, offset: 60 });
 
 /* ===== 交通資訊手風琴：預設收合，同時只展開一項 ===== */
+const accHints = () => document.querySelectorAll(".acc-item").forEach((it) => {
+  it.querySelector(".acc-hint b").textContent = it.classList.contains("open") ? T("收合", "Close") : T("點擊展開", "Tap to open");
+});
+accHints();
+document.addEventListener("langchange", accHints);
 document.querySelectorAll(".acc-head").forEach((btn) => {
   btn.addEventListener("click", () => {
     const item = btn.parentElement;
@@ -479,12 +500,12 @@ document.querySelectorAll(".acc-head").forEach((btn) => {
     document.querySelectorAll(".acc-item").forEach((it) => {
       it.classList.remove("open");
       it.querySelector(".acc-head").setAttribute("aria-expanded", "false");
-      it.querySelector(".acc-hint b").textContent = "點擊展開";
+      it.querySelector(".acc-hint b").textContent = T("點擊展開", "Tap to open");
     });
     if (willOpen) {
       item.classList.add("open");
       btn.setAttribute("aria-expanded", "true");
-      item.querySelector(".acc-hint b").textContent = "收合";
+      item.querySelector(".acc-hint b").textContent = T("收合", "Close");
     }
   });
 });

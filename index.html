@@ -13,6 +13,17 @@
 <meta name="apple-mobile-web-app-title" content="哲鳴 &amp; 心萱">
 <link rel="icon" href="favicon.ico">
 <script>
+/* 語言：預設中文；網址加 ?lang=en 或之前選過英文 → 英文 */
+(function(){var K="jm-wedding-lang",h=document.documentElement,q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase(),l="";
+try{l=localStorage.getItem(K)||""}catch(e){}
+if(q==="en"||q==="zh")l=q;if(l!=="en")l="zh";
+h.setAttribute("data-lang",l);h.lang=l==="en"?"en":"zh-Hant";
+window.getLang=function(){return h.getAttribute("data-lang")};
+window.setLang=function(v){v=v==="en"?"en":"zh";try{localStorage.setItem(K,v)}catch(e){}
+if(v===h.getAttribute("data-lang"))return;h.setAttribute("data-lang",v);h.lang=v==="en"?"en":"zh-Hant";
+document.dispatchEvent(new CustomEvent("langchange",{detail:v}));};})();
+</script>
+<script>
 /* 依邀請類型設定 <html data-invite>（信封封蠟顏色）與加入主畫面 icon：婚禮(預設/ceremony)=橄欖綠、婚宴(feast)=暗紅、線上(online)=霧藍 封蠟 */
 (function(){var v=(new URLSearchParams(location.search).get("invite")||"").toLowerCase();
 if(v!=="online"&&v!=="feast")v="ceremony";
@@ -26,7 +37,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-<link rel="stylesheet" href="css/style.css?v=84">
+<link rel="stylesheet" href="css/style.css?v=85">
 </head>
 <body class="locked">
 
@@ -42,9 +53,10 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
       <div class="env3-text">
         <p class="env3-zh">哲鳴 &amp; 心萱</p>
         <p class="env3-en"><span class="env3-line"></span><span>WEDDING INVITATION</span><span class="env3-line"></span></p>
+        <div class="lang-switch env-lang" role="group" aria-label="語言 Language"><button type="button" data-lang-set="zh">中文</button><button type="button" data-lang-set="en" lang="en">English</button></div>
       </div>
     </div>
-    <p class="env2-hint">點擊開啟邀請函</p>
+    <p class="env2-hint"><span class="l-zh">點擊開啟邀請函</span><span class="l-en">TAP TO OPEN</span></p>
   </div>
 </div>
 
@@ -73,19 +85,20 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 <!-- Hero -->
 <section class="hero" id="home">
   <div class="hero-bg"></div>
+  <div class="lang-switch hero-lang" role="group" aria-label="語言 Language"><button type="button" data-lang-set="zh">中</button><button type="button" data-lang-set="en" lang="en">EN</button></div>
   <div class="hero-top"><h2 class="hero-title">SAVE<small>THE</small>DATE</h2></div>
   <div class="hero-bottom"><p class="hero-date">27 FEBRUARY 2027</p><p class="hero-names">哲鳴 &amp; 心萱</p></div>
-  <a class="hero-band" href="#info" id="scroll-hint" aria-label="往下看婚禮資訊 Scroll to Wedding Details"><span>SCROLL DOWN</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span>請往下滑</span></a>
+  <a class="hero-band" href="#info" id="scroll-hint" aria-label="往下看婚禮資訊 Scroll to Wedding Details"><span>SCROLL DOWN</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="l-zh">請往下滑</span></a>
 </section>
 
 <!-- 婚禮資訊 -->
 <section class="section info-sec" id="info">
-  <h2 class="title title-zh" data-aos="fade-up">婚禮資訊</h2>
-  <p class="title-en hand" data-aos="fade-up">Wedding Details</p>
+  <h2 class="title title-zh" data-aos="fade-up"><span class="l-zh">婚禮資訊</span><span class="l-en">Wedding Details</span></h2>
+  <p class="title-en hand l-zh" data-aos="fade-up">Wedding Details</p>
   <div class="info-wrap">
     <ul class="info-list" data-aos="fade-up">
-      <li><i class="fa-regular fa-calendar-days"></i><div><h3>日期</h3><small class="lab">DATE</small><p>2027年2月27日 星期六</p></div></li>
-      <li data-hide="online"><i class="fa-solid fa-location-dot"></i><div><h3>地點</h3><small class="lab">DESTINATION</small><p>桃園市新屋區社子里社福路325號</p><button class="map-toggle" id="map-toggle" type="button" aria-expanded="false" aria-controls="find-panel"><i class="fa-solid fa-map-location-dot"></i><span>地圖與交通 <em class="en">Map &amp; Directions</em></span><i class="fa-solid fa-chevron-down mt-arrow"></i></button></div>
+      <li><i class="fa-regular fa-calendar-days"></i><div><h3><span class="l-zh">日期</span><span class="l-en">Date</span></h3><small class="lab l-zh">DATE</small><p><span class="l-zh">2027年2月27日 星期六</span><span class="l-en">Saturday, February 27, 2027</span></p></div></li>
+      <li data-hide="online"><i class="fa-solid fa-location-dot"></i><div><h3><span class="l-zh">地點</span><span class="l-en">Venue</span></h3><small class="lab l-zh">DESTINATION</small><p><span class="l-zh">桃園市新屋區社子里社福路325號</span><span class="l-en">No. 325, Shefu Rd., Xinwu Dist., Taoyuan City</span></p><p class="addr l-en">桃園市新屋區社子里社福路325號</p><button class="map-toggle" id="map-toggle" type="button" aria-expanded="false" aria-controls="find-panel"><i class="fa-solid fa-map-location-dot"></i><span><span class="l-zh">地圖與交通 </span><em class="en">Map &amp; Directions</em></span><i class="fa-solid fa-chevron-down mt-arrow"></i></button></div>
         <div class="find-panel" id="find-panel" data-hide="online"><div class="find-inner"><div class="travel" id="map">  <div class="postcard" data-aos="fade-up">
     <div class="pc-edge" aria-hidden="true"></div>
     <div class="pc-top">
@@ -94,72 +107,72 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
     </div>
     <p class="pc-route"><span>13:30 OPEN</span><i></i><i class="fa-solid fa-location-dot"></i><i></i><span>14:30 WEDDING</span></p>
     <div class="cal-tags nav-tags">
-      <a class="cal-tag" id="btn-gmap" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow"></i><span><small>GOOGLE MAPS</small><b>立即導航</b></span><i class="fa-solid fa-angle-right go"></i></a>
-      <a class="cal-tag" id="btn-amap" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i><span><small>APPLE MAPS</small><b>Apple 地圖導航</b></span><i class="fa-solid fa-angle-right go"></i></a>
+      <a class="cal-tag" id="btn-gmap" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow"></i><span><small>GOOGLE MAPS</small><b><span class="l-zh">立即導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
+      <a class="cal-tag" id="btn-amap" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i><span><small>APPLE MAPS</small><b><span class="l-zh">Apple 地圖導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
     </div>
   </div>
 
   <div class="transit" data-aos="fade-up">
-    <h3 class="transit-title"><span>HOW TO GET THERE</span>交通資訊</h3>
+    <h3 class="transit-title"><span>HOW TO GET THERE</span><b class="l-zh">交通資訊</b><b class="l-en">Getting There</b></h3>
     <div class="acc-item">
-      <button class="acc-head" type="button" aria-expanded="false" aria-controls="acc-train"><span class="ah-l"><i class="fa-solid fa-train-subway ah-ico"></i><span><small>ROUTE 01</small>搭火車前往 <em class="en">By Train</em></span></span><span class="acc-hint"><i class="fa-solid fa-play"></i><b>點擊展開</b></span></button>
+      <button class="acc-head" type="button" aria-expanded="false" aria-controls="acc-train"><span class="ah-l"><i class="fa-solid fa-train-subway ah-ico"></i><span><small>ROUTE 01</small><span class="l-zh">搭火車前往 </span><em class="en">By Train</em></span></span><span class="acc-hint"><i class="fa-solid fa-play"></i><b>點擊展開</b></span></button>
       <div class="acc-panel" id="acc-train"><div class="acc-inner"><div>
-        <p>搭乘火車至富岡火車站後，轉乘計程車（10分鐘路程）即可抵達婚禮場地。</p>
-        <p class="en-line">Take the train to Fugang Station, then transfer to a taxi (about 10 minutes) to reach the venue.</p>
+        <p class="l-zh">搭乘火車至富岡火車站後，轉乘計程車（10分鐘路程）即可抵達婚禮場地。</p>
+        <p class="en-line l-en">Take the train to Fugang Station, then transfer to a taxi (about 10 minutes) to reach the venue.</p>
       </div></div></div>
     </div>
     <div class="acc-item">
-      <button class="acc-head" type="button" aria-expanded="false" aria-controls="acc-car"><span class="ah-l"><i class="fa-solid fa-car-side ah-ico"></i><span><small>ROUTE 02</small>自行開車前往 <em class="en">By Car</em></span></span><span class="acc-hint"><i class="fa-solid fa-play"></i><b>點擊展開</b></span></button>
+      <button class="acc-head" type="button" aria-expanded="false" aria-controls="acc-car"><span class="ah-l"><i class="fa-solid fa-car-side ah-ico"></i><span><small>ROUTE 02</small><span class="l-zh">自行開車前往 </span><em class="en">By Car</em></span></span><span class="acc-hint"><i class="fa-solid fa-play"></i><b>點擊展開</b></span></button>
       <div class="acc-panel" id="acc-car"><div class="acc-inner"><div>
-        <h4>南下旅客（台北、基隆、桃園方向）<span class="en-line">Southbound (from Taipei, Keelung, Taoyuan)</span></h4>
-        <p>建議由楊梅交流道下高速公路，依導航前往會場。</p>
-        <p class="en-line">We recommend exiting the freeway at Yangmei Interchange, then following your GPS to the venue.</p>
-        <h4>北上旅客（新竹、苗栗、台中方向）<span class="en-line">Northbound (from Hsinchu, Miaoli, Taichung)</span></h4>
-        <p>建議由幼獅交流道或楊梅交流道下高速公路，依導航前往會場。</p>
-        <p class="en-line">We recommend exiting the freeway at Youshih Interchange or Yangmei Interchange, then following your GPS to the venue.</p>
+        <h4><span class="l-zh">南下旅客（台北、基隆、桃園方向）</span><span class="en-line l-en">Southbound (from Taipei, Keelung, Taoyuan)</span></h4>
+        <p class="l-zh">建議由楊梅交流道下高速公路，依導航前往會場。</p>
+        <p class="en-line l-en">We recommend exiting the freeway at Yangmei Interchange, then following your GPS to the venue.</p>
+        <h4><span class="l-zh">北上旅客（新竹、苗栗、台中方向）</span><span class="en-line l-en">Northbound (from Hsinchu, Miaoli, Taichung)</span></h4>
+        <p class="l-zh">建議由幼獅交流道或楊梅交流道下高速公路，依導航前往會場。</p>
+        <p class="en-line l-en">We recommend exiting the freeway at Youshih Interchange or Yangmei Interchange, then following your GPS to the venue.</p>
       </div></div></div>
     </div>
     <figure class="entrance">
-      <figcaption>ENTRANCE · 入口照片</figcaption>
+      <figcaption>ENTRANCE<span class="l-zh"> · 入口照片</span></figcaption>
       <img src="assets/images/entrance.jpg" alt="會場入口" loading="lazy" onerror="this.closest('figure').remove()">
     </figure>
   </div>
         </div></div></div></li>
-      <li data-only="online"><i class="fa-solid fa-video"></i><div><h3>線上婚禮</h3><small class="lab">ZOOM</small><div class="zoom-info" data-zoom></div></div></li>
-      <li><i class="fa-regular fa-gem"></i><div><h3>婚禮演講</h3><small class="lab">CEREMONY</small><p>14:30</p></div></li>
-      <li data-hide="online"><i class="fa-solid fa-door-open"></i><div><h3>開放入場</h3><small class="lab">GUEST ARRIVAL</small><p>13:30</p></div></li>
+      <li data-only="online"><i class="fa-solid fa-video"></i><div><h3><span class="l-zh">線上婚禮</span><span class="l-en">Online Wedding</span></h3><small class="lab l-zh">ZOOM</small><div class="zoom-info" data-zoom></div></div></li>
+      <li><i class="fa-regular fa-gem"></i><div><h3><span class="l-zh">婚禮演講</span><span class="l-en">Wedding Talk</span></h3><small class="lab l-zh">CEREMONY</small><p>14:30</p></div></li>
+      <li data-hide="online"><i class="fa-solid fa-door-open"></i><div><h3><span class="l-zh">開放入場</span><span class="l-en">Doors Open</span></h3><small class="lab l-zh">GUEST ARRIVAL</small><p>13:30</p></div></li>
     </ul>
     <figure class="scrap" data-aos="fade-up">
       <div class="pol">
         <img src="assets/images/photo1.jpg" alt="哲鳴 &amp; 心萱" loading="lazy">
-        <p class="pol-cap hand">三股擰成的繩子，不容易拉斷。</p>
+        <p class="pol-cap hand"><span class="l-zh">三股擰成的繩子，不容易拉斷。</span><span class="l-en">A threefold cord cannot quickly be torn apart.</span></p>
       </div>
       <i class="washi-tape" aria-hidden="true"></i>
     </figure>
-    <p class="pol-en hand" data-aos="fade-up">A threefold cord cannot quickly be torn apart.</p>
+    <p class="pol-en hand l-zh" data-aos="fade-up">A threefold cord cannot quickly be torn apart.</p>
   </div>
 </section>
 
 <!-- 婚宴資訊（僅「婚禮＋婚宴」邀請顯示） -->
 <section class="section olive info-sec banquet" id="banquet" data-only="feast" hidden>
-  <h2 class="title title-zh light" data-aos="fade-up">婚宴資訊</h2>
-  <p class="title-en hand light" data-aos="fade-up">Wedding Banquet</p>
-  <p class="banquet-lead" data-aos="fade-up">誠摯邀請您於婚禮後與我們一同享用家宴，<br>感謝您一路以來的幫忙與照顧。</p>
+  <h2 class="title title-zh light" data-aos="fade-up"><span class="l-zh">婚宴資訊</span><span class="l-en">Wedding Banquet</span></h2>
+  <p class="title-en hand light l-zh" data-aos="fade-up">Wedding Banquet</p>
+  <p class="banquet-lead" data-aos="fade-up"><span class="l-zh">誠摯邀請您於婚禮後與我們一同享用家宴，<br>感謝您一路以來的幫忙與照顧。</span><span class="l-en">After the wedding, we'd love for you to join us for a family dinner.<br>Thank you for all your help and care along the way.</span></p>
   <div class="info-wrap">
     <ul class="info-list" data-aos="fade-up">
-      <li><i class="fa-regular fa-calendar-days"></i><div><h3>日期</h3><small class="lab">DATE</small><p>2027年2月27日</p></div></li>
-      <li><i class="fa-regular fa-clock"></i><div><h3>時間</h3><small class="lab">TIME</small><p>17:00 入場</p></div></li>
-      <li><i class="fa-solid fa-utensils"></i><div><h3>地點</h3><small class="lab">VENUE</small><p>春耕餐廳</p><p class="addr">新竹縣竹北市莊敬北路326號</p><button class="map-toggle" id="banquet-toggle" type="button" aria-expanded="false" aria-controls="banquet-panel"><i class="fa-solid fa-map-location-dot"></i><span>地圖與交通 <em class="en">Map &amp; Directions</em></span><i class="fa-solid fa-chevron-down mt-arrow"></i></button></div>
+      <li><i class="fa-regular fa-calendar-days"></i><div><h3><span class="l-zh">日期</span><span class="l-en">Date</span></h3><small class="lab l-zh">DATE</small><p><span class="l-zh">2027年2月27日</span><span class="l-en">February 27, 2027</span></p></div></li>
+      <li><i class="fa-regular fa-clock"></i><div><h3><span class="l-zh">時間</span><span class="l-en">Time</span></h3><small class="lab l-zh">TIME</small><p><span class="l-zh">17:00 入場</span><span class="l-en">Doors open at 17:00</span></p></div></li>
+      <li><i class="fa-solid fa-utensils"></i><div><h3><span class="l-zh">地點</span><span class="l-en">Venue</span></h3><small class="lab l-zh">VENUE</small><p><span class="l-zh">春耕餐廳</span><span class="l-en">Chun Geng Restaurant</span></p><p class="addr"><span class="l-zh">新竹縣竹北市莊敬北路326號</span><span class="l-en">No. 326, Zhuangjing N. Rd., Zhubei City, Hsinchu County</span></p><p class="addr l-en">春耕餐廳．新竹縣竹北市莊敬北路326號</p><button class="map-toggle" id="banquet-toggle" type="button" aria-expanded="false" aria-controls="banquet-panel"><i class="fa-solid fa-map-location-dot"></i><span><span class="l-zh">地圖與交通 </span><em class="en">Map &amp; Directions</em></span><i class="fa-solid fa-chevron-down mt-arrow"></i></button></div>
         <div class="find-panel" id="banquet-panel"><div class="find-inner"><div class="banquet-nav">
 <div class="acc-item">
-      <button class="acc-head" type="button" aria-expanded="false" aria-controls="acc-parking"><span class="ah-l"><i class="fa-solid fa-square-parking ah-ico"></i><span><small>PARKING</small>交通/停車資訊 <em class="en">Parking</em></span></span><span class="acc-hint"><i class="fa-solid fa-play"></i><b>點擊展開</b></span></button>
+      <button class="acc-head" type="button" aria-expanded="false" aria-controls="acc-parking"><span class="ah-l"><i class="fa-solid fa-square-parking ah-ico"></i><span><small>PARKING</small><span class="l-zh">交通/停車資訊 </span><em class="en">Parking</em></span></span><span class="acc-hint"><i class="fa-solid fa-play"></i><b>點擊展開</b></span></button>
       <div class="acc-panel" id="acc-parking"><div class="acc-inner"><div>
-        <p>春耕專屬停車場在餐廳對面。</p>
-        <p class="en-line">The restaurant's own parking lot is directly across from the restaurant.</p>
+        <p class="l-zh">春耕專屬停車場在餐廳對面。</p>
+        <p class="en-line l-en">The restaurant's own parking lot is directly across from the restaurant.</p>
         <ol class="park-steps">
-          <li><b>入場停車</b><span class="en-line">Park when you arrive.</span></li>
-          <li><b>用餐後至櫃台領取停車代幣</b><span class="en-line">After the meal, collect a parking token at the front desk.</span></li>
-          <li><b>離場時投入停車代幣</b><span class="en-line">Insert the token when you leave.</span></li>
+          <li><b class="l-zh">入場停車</b><span class="en-line l-en">Park when you arrive.</span></li>
+          <li><b class="l-zh">用餐後至櫃台領取停車代幣</b><span class="en-line l-en">After the meal, collect a parking token at the front desk.</span></li>
+          <li><b class="l-zh">離場時投入停車代幣</b><span class="en-line l-en">Insert the token when you leave.</span></li>
         </ol>
         <figure class="entrance parking-fig">
           <img src="assets/images/parking.jpg" alt="停車場說明圖" loading="lazy" onerror="this.closest('figure').remove()">
@@ -167,8 +180,8 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
       </div></div></div>
     </div>
 <div class="cal-tags nav-tags">
-      <a class="cal-tag" id="btn-bq-gmap" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow"></i><span><small>GOOGLE MAPS</small><b>立即導航</b></span><i class="fa-solid fa-angle-right go"></i></a>
-      <a class="cal-tag" id="btn-bq-amap" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i><span><small>APPLE MAPS</small><b>Apple 地圖導航</b></span><i class="fa-solid fa-angle-right go"></i></a>
+      <a class="cal-tag" id="btn-bq-gmap" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow"></i><span><small>GOOGLE MAPS</small><b><span class="l-zh">立即導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
+      <a class="cal-tag" id="btn-bq-amap" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i><span><small>APPLE MAPS</small><b><span class="l-zh">Apple 地圖導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
     </div>
         </div></div></div></li>
     </ul>
@@ -188,25 +201,25 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 
         <form id="rsvp-form" novalidate>
           <div class="fld">
-            <label class="lbl" for="rsvp-name">NAME<span>姓名</span></label>
+            <label class="lbl" for="rsvp-name">NAME<span class="l-zh">姓名</span></label>
             <input id="rsvp-name" type="text" autocomplete="name" maxlength="40">
             <p class="err" data-for="name"></p>
           </div>
 
           <fieldset class="fld">
-            <legend class="lbl">WILL YOU JOIN US?<span>是否出席</span></legend>
+            <legend class="lbl">WILL YOU JOIN US?<span class="l-zh">是否出席</span></legend>
             <div class="opts" id="join-opts"></div>
             <p class="err" data-for="join"></p>
           </fieldset>
 
           <div id="yes-only" hidden>
             <fieldset class="fld" id="type-fld" hidden>
-              <legend class="lbl">ATTENDANCE TYPE<span>出席方式</span></legend>
+              <legend class="lbl">ATTENDANCE TYPE<span class="l-zh">出席方式</span></legend>
               <div class="chips" id="type-chips"></div>
               <p class="err" data-for="type"></p>
             </fieldset>
             <div class="fld" id="count-fld" role="group" aria-labelledby="lbl-guests">
-              <p class="lbl" id="lbl-guests">NUMBER OF GUESTS<span>出席人數</span></p>
+              <p class="lbl" id="lbl-guests">NUMBER OF GUESTS<span class="l-zh">出席人數</span></p>
               <div class="stepper">
                 <button type="button" id="g-minus" aria-label="減少人數">−</button>
                 <output id="g-count" aria-live="polite">1</output>
@@ -214,20 +227,20 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
               </div>
             </div>
             <div class="fld" id="comp-fld" hidden>
-              <label class="lbl" for="rsvp-comp">COMPANIONS<span>同行者姓名</span></label>
-              <input id="rsvp-comp" type="text" maxlength="80" placeholder="填寫所有同行者的姓名。Companions' names">
+              <label class="lbl" for="rsvp-comp">COMPANIONS<span class="l-zh">同行者姓名</span></label>
+              <input id="rsvp-comp" type="text" maxlength="80" placeholder="填寫所有同行者的姓名" data-ph-en="Names of everyone coming with you">
             </div>
             <fieldset class="fld" id="ride-fld" hidden>
-              <legend class="lbl">TRANSPORT<span>是否需要幫忙協調新屋（婚禮）－竹北（婚宴）的交通</span></legend>
+              <legend class="lbl">TRANSPORT<span class="l-zh">是否需要幫忙協調新屋（婚禮）－竹北（婚宴）的交通</span><span class="l-en">Need help with a ride from Xinwu (wedding) to Zhubei (banquet)?</span></legend>
               <div class="chips" id="ride-chips">
-                <label class="chip"><input type="radio" name="ride" value="需要"><span>需要 Yes, please</span></label>
-                <label class="chip"><input type="radio" name="ride" value="不需要"><span>不需要 No, thanks</span></label>
+                <label class="chip"><input type="radio" name="ride" value="需要"><span><span class="l-zh">需要</span><span class="l-en">Yes, please</span></span></label>
+                <label class="chip"><input type="radio" name="ride" value="不需要"><span><span class="l-zh">不需要</span><span class="l-en">No, thanks</span></span></label>
               </div>
               <p class="err" data-for="ride"></p>
             </fieldset>
             <div class="fld">
-              <label class="lbl" for="rsvp-contact">CONTACT<span>聯絡方式（選填）</span></label>
-              <input id="rsvp-contact" type="text" autocomplete="tel" placeholder="電話或 LINE ID，必要時才需填寫" maxlength="60">
+              <label class="lbl" for="rsvp-contact">CONTACT<span class="l-zh">聯絡方式（選填）</span><span class="l-en">(optional)</span></label>
+              <input id="rsvp-contact" type="text" autocomplete="tel" placeholder="電話或 LINE ID，必要時才需填寫" data-ph-en="Phone or LINE ID (only if needed)" maxlength="60">
             </div>
           </div>
 
@@ -235,26 +248,26 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
             <label class="lbl" for="rsvp-note">NOTES<span id="notes-zh">想和我們說的話</span></label>
             <textarea id="rsvp-note" rows="3" maxlength="300"></textarea>
           </div>
-          <button class="tk-btn" type="submit">REVIEW MY TAG · 確認內容</button>
+          <button class="tk-btn" type="submit">REVIEW MY TAG<span class="l-zh"> · 確認內容</span></button>
         </form>
 
         <div id="rsvp-review" hidden>
-          <p class="review-title">CHECK YOUR TAG<span>送出前請確認</span></p>
+          <p class="review-title">CHECK YOUR TAG<span class="l-zh">送出前請確認</span></p>
           <dl class="review" id="review-list"></dl>
           <p class="err" id="send-err"></p>
           <div class="btn-pair">
-            <button class="tk-btn ghost" type="button" id="btn-edit">EDIT · 返回修改</button>
-            <button class="tk-btn" type="button" id="btn-send">CONFIRM · 確認送出</button>
+            <button class="tk-btn ghost" type="button" id="btn-edit">EDIT<span class="l-zh"> · 返回修改</span></button>
+            <button class="tk-btn" type="button" id="btn-send">CONFIRM<span class="l-zh"> · 確認送出</span></button>
           </div>
         </div>
 
         <div id="rsvp-done" hidden>
           <div class="stamp"><span id="done-stamp">RSVP CONFIRMED</span><small>2027.02.27</small></div>
           <h3 class="done-title" id="done-title">Your tag is checked in!</h3>
-          <p class="done-text" id="done-text">Thank you for being part of our journey. We can't wait to celebrate with you!</p>
-          <p class="done-zh" id="done-zh">謝謝你，婚禮當天見！</p>
-          <div class="zoom-box" id="done-zoom" hidden><p class="zoom-ttl">ZOOM 線上婚禮資訊</p><div data-zoom></div></div>
-          <button class="tk-btn ghost" type="button" id="btn-again">FILL IN AGAIN · 重新填寫表單</button>
+          <p class="done-text l-en" id="done-text">Thank you for being part of our journey. We can't wait to celebrate with you!</p>
+          <p class="done-zh l-zh" id="done-zh">謝謝你，婚禮當天見！</p>
+          <div class="zoom-box" id="done-zoom" hidden><p class="zoom-ttl">ZOOM<span class="l-zh"> 線上婚禮資訊</span><span class="l-en"> DETAILS</span></p><div data-zoom></div></div>
+          <button class="tk-btn ghost" type="button" id="btn-again">FILL IN AGAIN<span class="l-zh"> · 重新填寫表單</span></button>
         </div>
       </div>
     </div>
@@ -311,7 +324,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
       <div class="drop" id="drop-zone">
         <i class="mb-cam fa-solid fa-camera" aria-hidden="true"></i>
         <div class="mb-plaque">
-          <button id="upload-btn" class="drop-btn" type="button">上傳你紀錄的婚禮畫面</button>
+          <button id="upload-btn" class="drop-btn" type="button"><span class="l-zh">上傳你紀錄的婚禮畫面</span><span class="l-en">Upload your wedding photos</span></button>
         </div>
         <input id="photo-input" type="file" accept="image/*" multiple hidden>
       </div>
@@ -328,8 +341,8 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
     </svg>
   </div>
 
-  <p class="pcard-note">MULTIPLE PHOTOS WELCOME<br>Photos will be compressed automatically.</p>
-  <p class="pcard-note zh">可一次選擇多張，系統會自動壓縮</p>
+  <p class="pcard-note">MULTIPLE PHOTOS WELCOME<span class="l-en"><br>Photos will be compressed automatically.</span></p>
+  <p class="pcard-note zh l-zh">可一次選擇多張，系統會自動壓縮</p>
 </section>
 
 <!-- 倒數 -->
@@ -364,7 +377,28 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 <script src="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script src="js/script.js?v=31"></script>
+<script>
+/* 語言切換鈕：按鈕狀態、placeholder 跟著換 */
+(function () {
+  function apply() {
+    var en = getLang() === "en";
+    document.querySelectorAll("[data-lang-set]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang-set") === getLang())); });
+    document.querySelectorAll("[data-ph-en]").forEach(function (el) {
+      if (!el.hasAttribute("data-ph-zh")) el.setAttribute("data-ph-zh", el.placeholder);
+      el.placeholder = en ? el.getAttribute("data-ph-en") : el.getAttribute("data-ph-zh");
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-lang-set]");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    setLang(b.getAttribute("data-lang-set")); apply();
+  });
+  document.addEventListener("langchange", apply);
+  apply();
+})();
+</script>
+<script src="js/script.js?v=32"></script>
 
 <script>
 /* 點「請往下滑」平滑捲到婚禮資訊 */
