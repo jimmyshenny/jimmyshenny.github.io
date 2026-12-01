@@ -117,7 +117,7 @@ const CIRCLE = '<svg class="circ" viewBox="-12 -12 84 84" aria-hidden="true" foc
   const grid = $("#cal-grid");
   const first = new Date(2027, 1, 1).getDay();
   const days = new Date(2027, 2, 0).getDate();
-  let html = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((w) => `<div class="dow">${w}</div>`).join("");
+  let html = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((w, i) => `<div class="dow"><span class="l-en">${w}</span><span class="l-zh">${"日一二三四五六"[i]}</span></div>`).join("");
   html += '<div></div>'.repeat(first);
   for (let i = 1; i <= days; i++) {
     html += i === 27
@@ -218,7 +218,7 @@ const RSVP_SUB = {
     lab.className = "opt" + (o.v === "decline" ? " opt-decline" : "");
     const inp = document.createElement("input");
     inp.type = "radio"; inp.name = "join"; inp.value = o.v;
-    const b = document.createElement("b"); b.textContent = o.en;
+    const b = document.createElement("b"); b.className = "l-en"; b.textContent = o.en;
     const sp = document.createElement("span"); sp.className = "l-zh"; sp.textContent = o.zh;
     lab.append(inp, b, sp);
     box.appendChild(lab);
@@ -309,12 +309,12 @@ const RSVP_SUB = {
     const o = optOf(v.join);
     if (!o) return;
     const RIDE_EN = { "需要": "Yes, please", "不需要": "No, thanks" };
-    const rows = [[T("NAME 姓名", "NAME"), v.name], [T("RSVP 是否出席", "RSVP"), T(o.en + " " + o.zh, o.en)]];
-    if (v.join === "both" || v.join === "onsite") rows.push([T("GUESTS 出席人數", "GUESTS"), String(v.count)]);
-    if (v.comp) rows.push([T("COMPANIONS 同行者", "COMPANIONS"), v.comp]);
-    if (v.ride) rows.push([T("TRANSPORT 交通協調", "TRANSPORT"), T(v.ride, RIDE_EN[v.ride] || v.ride)]);
-    if (v.contact) rows.push([T("CONTACT 聯絡方式", "CONTACT"), v.contact]);
-    if (v.note) rows.push([T("NOTES 想和我們說的話", "NOTES"), v.note]);
+    const rows = [[T("姓名", "NAME"), v.name], [T("是否出席", "RSVP"), T(o.zh, o.en)]];
+    if (v.join === "both" || v.join === "onsite") rows.push([T("出席人數", "GUESTS"), String(v.count)]);
+    if (v.comp) rows.push([T("同行者", "COMPANIONS"), v.comp]);
+    if (v.ride) rows.push([T("交通協調", "TRANSPORT"), T(v.ride, RIDE_EN[v.ride] || v.ride)]);
+    if (v.contact) rows.push([T("聯絡方式", "CONTACT"), v.contact]);
+    if (v.note) rows.push([T("想和我們說的話", "NOTES"), v.note]);
     const dl = $("#review-list");
     dl.textContent = "";
     rows.forEach(([k, val]) => {
