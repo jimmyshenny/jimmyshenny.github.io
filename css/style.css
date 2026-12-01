@@ -778,7 +778,7 @@ body.locked{overflow:hidden}
 .hero-bg,.deco,.circ,.mb-mark{pointer-events:none}
 
 /* 主畫面（全螢幕）模式：避開瀏覽器狀態列與底部 Home 指示條 */
-.hero{min-height:100svh;min-height:100dvh}
+.hero{height:100vh;height:100svh;min-height:0}  /* 固定用最小可視高度，避免手機網址列伸縮時封面忽大忽小 */
 .hero-top{top:calc(7% + env(safe-area-inset-top))}
 .hero-bottom{bottom:calc(5rem + env(safe-area-inset-bottom))}
 .acc-head .en{font:italic 500 16px "Cormorant Garamond",serif;letter-spacing:.04em;opacity:.85;margin-left:.25rem;white-space:nowrap}
