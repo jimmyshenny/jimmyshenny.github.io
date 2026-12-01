@@ -875,9 +875,7 @@ body.locked{overflow:hidden}
   width:max(100vw,46.15vh);width:max(100cqw,calc(100cqh * 852 / 1846));aspect-ratio:852/1846;
   container-type:inline-size;perspective:1400px;
   background:url("../assets/envelope/envelope-bg.jpg") center/100% 100% no-repeat}
-@media (min-aspect-ratio:62/100){
-  .env3-stage{width:46.15vh;width:calc(100cqh * 852 / 1846);box-shadow:0 10px 40px rgba(70,55,25,.28)}
-}
+
 .env3-inside{position:absolute;left:0;right:0;top:0;height:43.07%;clip-path:polygon(0 0,100% 0,50% 100%);
   background:linear-gradient(#d9ccad,#e7dcc2);opacity:0;transition:opacity .2s .35s}
 .env3-flapwrap{position:absolute;left:0;right:0;top:0;height:43.07%;transform-origin:top center;z-index:2;
@@ -908,3 +906,29 @@ html[data-invite="online"] #open-btn.seal3{background-image:url("../assets/envel
 .env3.open .env3-text{opacity:0}
 @media(prefers-reduced-motion:reduce){#open-btn.seal3{animation:none}}
 .env3-pawsvg{display:block;width:4.4cqw;height:4.4cqw}
+
+/* ===== 開場信封 v5：平板／電腦／橫向螢幕 → 信封鋪滿整個畫面（手機直向仍用原本照片） ===== */
+.env3-crease{display:none}
+@media (min-aspect-ratio:52/100){
+  .env3-stage{inset:0;left:0;top:0;transform:none;width:100%;height:100%;aspect-ratio:auto;
+    --seal:min(40cqw,21cqh);--sealY:47cqh;
+    background:#f1e5d1 url("../assets/envelope/paper.jpg") center/cover no-repeat}
+  /* 上蓋：三角形頂點藏在封蠟後面，邊緣投下柔和陰影 */
+  .env3-inside,.env3-flapwrap{height:44%}
+  .env3-flapwrap{filter:drop-shadow(0 2px 2px rgba(120,95,50,.22)) drop-shadow(0 6px 10px rgba(120,95,50,.16))}
+  .env3-flap{background:#f2e7d3 url("../assets/envelope/paper.jpg") center/cover no-repeat}
+  /* 下方折線：壓紋效果（一條淺陰影＋一條亮線） */
+  .env3-crease{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+  .env3-crease polyline{fill:none;stroke:rgba(150,125,80,.42);stroke-width:1.2;vector-effect:non-scaling-stroke}
+  .env3-crease-hi{transform:translateY(1.3px)}
+  .env3-crease-hi polyline{stroke:rgba(255,253,245,.9)}
+  .env3.open .env3-crease{opacity:0;transition:opacity .4s}
+  /* 封蠟：依螢幕短邊決定大小，置中 */
+  #open-btn.seal3{width:var(--seal);left:calc(50% - var(--seal) / 2);top:calc(var(--sealY) - var(--seal) / 2);
+    filter:drop-shadow(0 4px 5px rgba(60,45,15,.38)) drop-shadow(0 1px 2px rgba(60,45,15,.3))}
+  /* 姓名與 WEDDING INVITATION */
+  .env3-text{top:calc(var(--sealY) + var(--seal) / 2 + 5cqh)}
+  .env3-zh{font-size:min(8.4cqw,4.6cqh)}
+  .env3-en{margin-top:min(4.2cqw,2.3cqh)!important;gap:min(3.3cqw,1.8cqh);font-size:max(16px,min(3.5cqw,1.9cqh))}
+  .env3-line{width:min(12.2cqw,6.6cqh);height:1px}
+}
