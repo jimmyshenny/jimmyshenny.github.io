@@ -510,24 +510,91 @@ document.querySelectorAll(".acc-head").forEach((btn) => {
   });
 })();
 
-/* ===== 背景音樂：點「開啟邀請函」後播放；右下角可暫停／播放 ===== */
+/* ===== 背景音樂：點「開啟邀請函」後才播放；音量 12%、淡入 2.5 秒、無縫循環；右下角可隨時關閉 ===== */
 (function bgMusic() {
   const audio = document.getElementById("bgm"), btn = document.getElementById("music-btn"), open = document.getElementById("open-btn");
   if (!audio || !btn) return;
-  let ready = false;
-  const sync = () => btn.classList.toggle("on", !audio.paused);
-  audio.addEventListener("canplay", () => { ready = true; btn.hidden = false; });
-  audio.addEventListener("play", sync); audio.addEventListener("pause", sync);
-  audio.addEventListener("error", () => { btn.hidden = true; });
-  audio.load();
-  audio.volume = 0.4;
-  let userPaused = false;
-  if (open) open.addEventListener("click", () => { if (!userPaused) audio.play().catch(() => {}); });
-  btn.addEventListener("click", () => {
-    if (audio.paused) { userPaused = false; audio.play().catch(() => {}); }
-    else { userPaused = true; audio.pause(); }
+  const VOLUME = 0.12;      // 預設音量（10%～15%）
+  const FADE_IN = 2.5;      // 淡入秒數
+  const FADE_OUT = 0.4;     // 關閉時的短淡出，避免「啪」一聲
+  const LOOP_START = 3.0;   // 音檔已做好交叉淡化：播到結尾後無縫接回第 3 秒
+  const LOOP_LEN = 116.6656; // 音樂本體長度（秒），不含編碼器補的空白
+  const SRC = audio.getAttribute("src");
+  let userPaused = false, playing = false, ctx = null, gain = null, buffer = null, source = null, wantPlay = false;
+  const sync = () => btn.classList.toggle("on", playing);
+  const AC = window.AudioContext || window.webkitAudioContext;
+
+  /* --- 不支援 Web Audio 的舊瀏覽器：退回 <audio>（用音量漸增模擬淡入）--- */
+  if (!AC || !window.fetch) {
+    audio.loop = true;
+    audio.addEventListener("canplay", () => { btn.hidden = false; }, { once: true });
+    audio.addEventListener("error", () => { btn.hidden = true; });
+    audio.preload = "auto"; audio.load();
+    const fadeTo = (v, sec, done) => {
+      const from = audio.volume, t0 = performance.now();
+      (function step(now) {
+        const k = Math.min(1, (now - t0) / (sec * 1000));
+        audio.volume = from + (v - from) * k;
+        if (k < 1) requestAnimationFrame(step); else if (done) done();
+      })(t0);
+    };
+    const start = () => { audio.volume = 0; audio.play().then(() => { playing = true; sync(); fadeTo(VOLUME, FADE_IN); }).catch(() => {}); };
+    const stop = () => fadeTo(0, FADE_OUT, () => { audio.pause(); playing = false; sync(); });
+    if (open) open.addEventListener("click", () => { if (!userPaused) start(); });
+    btn.addEventListener("click", () => { if (playing) { userPaused = true; stop(); } else { userPaused = false; start(); } });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) audio.pause(); else if (playing) audio.play().catch(() => {}); });
+    return;
+  }
+
+  /* --- Web Audio：取樣精準的無縫循環，iPhone 也能調音量 --- */
+  audio.removeAttribute("src"); audio.remove();
+  ctx = new AC();
+  gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination);
+
+  fetch(SRC).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then((data) => new Promise((ok, ng) => ctx.decodeAudioData(data, ok, ng)))
+    .then((buf) => { buffer = buf; btn.hidden = false; if (wantPlay) start(); })
+    .catch(() => { btn.hidden = true; });
+
+  const rampTo = (v, sec) => {
+    const now = ctx.currentTime, g = gain.gain;
+    g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(v, now + sec);
+  };
+  // 有些瀏覽器解碼後開頭會多一小段靜音，找出真正起點再設定循環點
+  const musicOffset = (buf) => {
+    const d = buf.getChannelData(0), n = Math.min(d.length, buf.sampleRate);
+    for (let i = 0; i < n; i++) if (Math.abs(d[i]) > 1e-6) return i / buf.sampleRate;
+    return 0;
+  };
+  function start() {
+    wantPlay = true;
+    if (ctx.state !== "running") ctx.resume();
+    if (!buffer) return; // 還在載入，好了會自動開始
+    if (!source) {
+      const off = musicOffset(buffer);
+      source = ctx.createBufferSource();
+      source.buffer = buffer; source.loop = true;
+      source.loopStart = off + LOOP_START;
+      source.loopEnd = Math.min(buffer.duration, off + LOOP_LEN);
+      source.connect(gain);
+      gain.gain.value = 0;
+      source.start(0, off);
+    }
+    rampTo(VOLUME, FADE_IN);
+    playing = true; sync();
+  }
+  function stop() {
+    wantPlay = false;
+    rampTo(0, FADE_OUT);
+    setTimeout(() => { if (!playing) ctx.suspend(); }, FADE_OUT * 1000 + 50);
+    playing = false; sync();
+  }
+  if (open) open.addEventListener("click", () => { if (!userPaused) start(); });
+  btn.addEventListener("click", () => { if (playing) { userPaused = true; stop(); } else { userPaused = false; start(); } });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { if (ctx.state === "running") ctx.suspend(); }
+    else if (playing) { ctx.resume(); gain.gain.value = 0; rampTo(VOLUME, 1); }
   });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) audio.pause(); else if (!userPaused && ready && window.__opened) audio.play().catch(() => {}); });
 })();
 
 /* ===== 地圖與交通展開／收合（Wedding Details、婚宴資訊） ===== */
