@@ -75,7 +75,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
   <div class="hero-bg"></div>
   <div class="hero-top"><h2 class="hero-title">SAVE<small>THE</small>DATE</h2></div>
   <div class="hero-bottom"><p class="hero-date">27 FEBRUARY 2027</p><p class="hero-names">哲鳴 &amp; 心萱</p></div>
-  <p class="hero-band"><span>SCROLL DOWN</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span>請往下滑</span></p>
+  <a class="hero-band" href="#info" id="scroll-hint" aria-label="往下看婚禮資訊 Scroll to Wedding Details"><span>SCROLL DOWN</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span>請往下滑</span></a>
 </section>
 
 <!-- 婚禮資訊 -->
@@ -364,5 +364,19 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script src="js/script.js?v=31"></script>
+
+<script>
+/* 點「請往下滑」平滑捲到婚禮資訊 */
+(function () {
+  var hint = document.getElementById("scroll-hint");
+  var target = document.getElementById("info");
+  if (!hint || !target) return;
+  hint.addEventListener("click", function (e) {
+    e.preventDefault();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
+})();
+</script>
 </body>
 </html>

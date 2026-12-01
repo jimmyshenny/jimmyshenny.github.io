@@ -932,3 +932,7 @@ html[data-invite="online"] #open-btn.seal3{background-image:url("../assets/envel
   .env3-en{margin-top:min(4.2cqw,2.3cqh)!important;gap:min(3.3cqw,1.8cqh);font-size:max(16px,min(3.5cqw,1.9cqh))}
   .env3-line{width:min(12.2cqw,6.6cqh);height:1px}
 }
+
+/* 「請往下滑」可點擊，平滑捲到婚禮資訊 */
+a.hero-band{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a.hero-band:active{filter:brightness(1.12)}
