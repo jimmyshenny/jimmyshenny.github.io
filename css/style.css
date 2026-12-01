@@ -991,3 +991,7 @@ html[data-lang="zh"] .review-title .l-zh{margin-top:0;font:600 1.2rem "Noto Seri
 html[data-lang="zh"] .opt span{font-weight:600;font-size:17px}
 html[data-lang="zh"] .tk-btn{letter-spacing:.12em;font-family:"Noto Serif TC",serif}
 .tk-count span span{margin-top:0}
+
+/* 我們的故事／分享婚禮回憶／幸福倒數：中英版都保留原本的英文大標題，中文版在下面加中文小標 */
+.title-zhsub{display:block;margin-top:.5rem;font:600 clamp(1rem,4.2vw,1.2rem)/1.3 "Noto Serif TC",serif;letter-spacing:.3em;padding-left:.3em}
+.tk-title .tk-zhsub{display:block;margin-top:.35rem;font:600 clamp(.85rem,3.6vw,1rem)/1.3 "Noto Serif TC",serif;letter-spacing:.3em;padding-left:.3em}
