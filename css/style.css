@@ -1078,3 +1078,8 @@ html[data-lang="en"] .bq-tl-ttl{letter-spacing:.1em}
 
 /* 出席回覆說明：分行排版 */
 .tag-sub .sub-line{display:block;text-wrap:balance}
+
+/* 大標調整：婚禮／婚宴資訊字小一點、字距寬一點；Share Your Memories 縮小，讓郵筒當主視覺 */
+.info-sec .title.title-zh{font-size:clamp(1.9rem,7.6vw,2.5rem);letter-spacing:.36em;padding-left:.36em}
+html[data-lang="en"] .info-sec .title.title-zh{font-size:clamp(1.8rem,7.4vw,2.4rem);letter-spacing:.1em;padding-left:.1em}
+#memories .title{font-size:clamp(1.75rem,7vw,2.2rem);margin-bottom:1.2rem}
