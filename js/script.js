@@ -92,7 +92,19 @@ $("#open-btn").addEventListener("click", () => {
 });
 
 /* ===== 倒數計時 ===== */
+/* 婚禮結束後（2027/02/28 00:00 起）倒數改成感謝文字 */
+const AFTER_WEDDING = new Date("2027-02-28T00:00:00+08:00");
+let cdTimer = 0;
 function tick() {
+  if (new Date() >= AFTER_WEDDING) {
+    const box = $(".tk-count");
+    if (box && !box.classList.contains("tk-thanks")) {
+      box.classList.add("tk-thanks");
+      box.innerHTML = '<p><span class="l-zh">謝謝你參與我們的婚禮</span><span class="l-en">Thank you for being part of our wedding</span></p>';
+    }
+    clearInterval(cdTimer);
+    return;
+  }
   let diff = Math.max(0, WEDDING.target - new Date());
   const d = Math.floor(diff / 864e5); diff %= 864e5;
   const h = Math.floor(diff / 36e5); diff %= 36e5;
@@ -103,8 +115,8 @@ function tick() {
   $("#cd-m").textContent = String(m).padStart(2, "0");
   $("#cd-s").textContent = String(s).padStart(2, "0");
 }
+cdTimer = setInterval(tick, 1000);
 tick();
-setInterval(tick, 1000);
 
 /* ===== 2027 年 2 月月曆（2/1 為星期一，共 28 天） ===== */
 const CIRCLE = '<svg class="circ" viewBox="-12 -12 84 84" aria-hidden="true" focusable="false">' +
@@ -371,7 +383,8 @@ const RSVP_SUB = {
 
     const btn = $("#btn-send");
     btn.disabled = true;
-    btn.textContent = "SENDING…";
+    const btnHTML = btn.innerHTML;
+    btn.innerHTML = '<span class="l-en">SENDING…</span><span class="l-zh">送出中…</span>';
     err.textContent = "";
     try {
       const action = GOOGLE_FORM_URL.split("?")[0].replace(/\/viewform.*$/, "") + "/formResponse";
@@ -386,7 +399,7 @@ const RSVP_SUB = {
       err.textContent = T("送出失敗，請檢查網路後再試一次", "Couldn't send. Please check your connection and try again.");
     }
     btn.disabled = false;
-    btn.innerHTML = 'CONFIRM<span class="l-zh"> · 確認送出</span>';
+    btn.innerHTML = btnHTML;
   });
 
   $("#btn-again").addEventListener("click", () => {
