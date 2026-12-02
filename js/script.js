@@ -152,7 +152,7 @@ $("#btn-bq-amap").href = `https://maps.apple.com/?q=${encodeURIComponent(BQ_NAME
 /* ===== 加入行事曆 ===== */
 const CAL_DESC = [
   INVITE === "online" ? "線上婚禮（Zoom），婚禮演講 14:30" : "婚禮演講 14:30，13:30 開放入場",
-  INVITE === "feast" ? "婚宴 17:00 入場（春耕餐廳，新竹縣竹北市莊敬北路326號）" : "",
+  INVITE === "feast" ? "婚宴 17:30 入場（春耕餐廳，新竹縣竹北市莊敬北路326號）" : "",
   INVITE === "online" ? zoomText() : ""
 ].filter(Boolean).join("\n");
 $("#btn-google-cal").href =
