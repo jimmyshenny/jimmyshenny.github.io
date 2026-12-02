@@ -207,7 +207,7 @@ const FAMILY_EN = "(Invited family members may fill out one form together.)";
 const RSVP_SUB = {
   ceremony: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["We warmly invite you to our wedding!", "Please fill out the form below.", FAMILY_EN]],
   feast: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["We warmly invite you to our wedding!", "Please fill out the form below.", FAMILY_EN]],
-  online: [["因為現場座位有限，", "我們很想誠摯地邀請你", "線上參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["Seating at the venue is limited, so we'd love to invite you to join our wedding online!", "Please fill out the form below.", FAMILY_EN]]
+  online: [["因為現場座位有限，我們很想誠摯地邀請你線上參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["Seating at the venue is limited, so we'd love to invite you to join our wedding online!", "Please fill out the form below.", FAMILY_EN]]
 };
 
 (function initRsvp() {
