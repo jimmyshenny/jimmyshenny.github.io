@@ -305,13 +305,31 @@ const RSVP_SUB = {
     return !first;
   }
 
+  /* 切換表單／確認／完成：吊牌高度平滑伸縮，新內容淡入，避免突然變短 */
+  const tagBody = stage.querySelector(".tag-body");
+  let morphEnd = null;
   const show = (which) => {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const h0 = tagBody.offsetHeight;
     form.hidden = which !== "form";
     subBox.hidden = which !== "form";
     review.hidden = which !== "review";
     done.hidden = which !== "done";
     done.classList.toggle("show", which === "done");
-    stage.scrollIntoView({ behavior: "smooth", block: "start" });
+    const panel = which === "form" ? form : which === "review" ? review : done;
+    if (!reduce) {
+      if (morphEnd) morphEnd();
+      const h1 = tagBody.offsetHeight;
+      tagBody.style.height = h0 + "px";
+      tagBody.style.overflow = "hidden";
+      tagBody.offsetHeight; // 觸發重排，讓高度從舊值開始動畫
+      tagBody.style.transition = "height .6s cubic-bezier(.4,0,.2,1)";
+      tagBody.style.height = h1 + "px";
+      panel.classList.remove("panel-in"); void panel.offsetWidth; panel.classList.add("panel-in");
+      const t = setTimeout(() => morphEnd && morphEnd(), 700);
+      morphEnd = () => { clearTimeout(t); tagBody.style.height = ""; tagBody.style.overflow = ""; tagBody.style.transition = ""; morphEnd = null; };
+    }
+    stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
 
   form.addEventListener("submit", (e) => {
