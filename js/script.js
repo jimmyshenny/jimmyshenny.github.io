@@ -320,6 +320,7 @@ const RSVP_SUB = {
     if (!reduce) {
       if (morphEnd) morphEnd();
       const h1 = tagBody.offsetHeight;
+      stage.style.filter = "none"; // Safari 不會重畫 drop-shadow，動畫期間先關掉陰影，結束後再開
       tagBody.style.height = h0 + "px";
       tagBody.style.overflow = "hidden";
       tagBody.offsetHeight; // 觸發重排，讓高度從舊值開始動畫
@@ -327,7 +328,7 @@ const RSVP_SUB = {
       tagBody.style.height = h1 + "px";
       panel.classList.remove("panel-in"); void panel.offsetWidth; panel.classList.add("panel-in");
       const t = setTimeout(() => morphEnd && morphEnd(), 700);
-      morphEnd = () => { clearTimeout(t); tagBody.style.height = ""; tagBody.style.overflow = ""; tagBody.style.transition = ""; morphEnd = null; };
+      morphEnd = () => { clearTimeout(t); tagBody.style.height = ""; tagBody.style.overflow = ""; tagBody.style.transition = ""; stage.style.filter = ""; morphEnd = null; };
     }
     stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
