@@ -1055,14 +1055,17 @@ html[data-lang="zh"] .tk-btn{letter-spacing:.12em;font-family:"Noto Serif TC",se
 }
 
 /* ===== 婚宴版：當天流程時間軸（手機在資訊下方，電腦在右側）；圓點對齊上方圖示欄、文字對齊上方內容 ===== */
-.bq-tl{--ic:2.4rem;--gp:1rem;text-align:left;width:100%;margin:0;padding-top:1.4rem;border-top:1px dashed rgba(200,169,106,.75)}
+.bq-tl{--ic:2.4rem;--gp:1rem;--dot:calc(.5rem + 5px);text-align:left;width:100%;margin:0;padding-top:1.4rem}
 .bq-tl-ttl{margin:0 0 1rem;padding-left:calc(var(--ic) + var(--gp));font:600 1.1rem var(--serif);letter-spacing:.18em;color:#e6c98f}
 html[data-lang="en"] .bq-tl-ttl{letter-spacing:.1em}
 .bq-tl ol{list-style:none;margin:0;padding:0;position:relative}
-.bq-tl ol::before{content:"";position:absolute;left:calc(var(--ic) / 2);top:.7rem;bottom:2.4rem;border-left:1.5px solid rgba(246,226,173,.45)}
+/* 直線分段畫在每一項：第一項從圓點開始、最後一項停在圓點，文字換行也不會超出 */
+.bq-tl li::after{content:"";position:absolute;left:calc(var(--ic) / 2);top:0;bottom:0;border-left:1.5px solid rgba(246,226,173,.45)}
+.bq-tl li:first-child::after{top:var(--dot)}
+.bq-tl li:last-child::after{bottom:auto;height:var(--dot)}
 .bq-tl li{position:relative;padding:0 0 1.3rem calc(var(--ic) + var(--gp))}
 .bq-tl li:last-child{padding-bottom:0}
-.bq-tl li:not(.bq-tl-drive)::before{content:"";position:absolute;left:calc(var(--ic) / 2 - 5px);top:.5rem;width:11px;height:11px;border-radius:50%;background:#e6c98f;box-shadow:0 0 0 3px rgba(230,201,143,.25)}
+.bq-tl li:not(.bq-tl-drive)::before{content:"";position:absolute;z-index:1;left:calc(var(--ic) / 2 - 5px);top:.5rem;width:11px;height:11px;border-radius:50%;background:#e6c98f;box-shadow:0 0 0 3px rgba(230,201,143,.25)}
 .bq-tl b{display:block;font:600 1.35rem/1.2 var(--serif);letter-spacing:.08em;color:#e6c98f}
 .bq-tl p{margin:.2rem 0 0;font-size:1.05rem;line-height:1.6;letter-spacing:.06em;color:#fbf3dc}
 .bq-tl-drive{padding-bottom:1.1rem}
@@ -1070,5 +1073,5 @@ html[data-lang="en"] .bq-tl-ttl{letter-spacing:.1em}
 .bq-tl-drive i{font-size:.85rem;color:#d9c892}
 @media(min-width:700px){
   .banquet .info-wrap{align-items:start}
-  .bq-tl{padding:1rem 0 0 1.6rem;border-top:0;border-left:1px dashed rgba(200,169,106,.75)}
+  .bq-tl{padding:1rem 0 0 1.6rem}
 }
