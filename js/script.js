@@ -191,7 +191,7 @@ const JOIN_OPTS = {
     { v: "decline", en: "Regretfully Decline", zh: "遺憾無法出席" }
   ],
   feast: [
-    { v: "both", en: "Wedding & Banquet", zh: "可以出席婚禮&家宴", note: "出席婚禮＋家宴" },
+    { v: "both", en: "Wedding & Reception", zh: "可以出席婚禮&家宴", note: "出席婚禮＋家宴" },
     { v: "onsite", en: "Wedding Only", zh: "可以出席婚禮", note: "只出席婚禮" },
     { v: "online", en: "Join Online", zh: "參與線上婚禮", note: "線上參與" },
     { v: "decline", en: "Regretfully Decline", zh: "無法出席" }
