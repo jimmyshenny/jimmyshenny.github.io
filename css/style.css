@@ -1043,4 +1043,13 @@ html[data-lang="zh"] .tk-btn{letter-spacing:.12em;font-family:"Noto Serif TC",se
 .tk2-plane .trail{fill:none;stroke:rgba(107,107,45,.55);stroke-width:2;stroke-dasharray:5 5;stroke-linecap:round}
 .tk2-plane .jet{fill:var(--olive-dark)}
 @media(max-width:389px){.tk2 .tk-stub{padding-left:3.8rem;padding-right:1.6rem}.tk2 .tk-main{padding-left:1.1rem;padding-right:1.1rem}}
-@media(min-width:700px){.ticket.tk2{grid-template-columns:none;grid-template-rows:none}.tk2 .tk-stub{border-left:0;justify-items:normal;text-align:left}}
+/* 電腦版：左邊倒數、右邊票根 */
+@media(min-width:700px){
+  .ticket-wrap{max-width:820px}
+  .ticket.tk2{display:grid;grid-template-columns:1fr 230px;grid-template-rows:none}
+  .tk2 .tk-main{padding:5rem 2.2rem 5rem}
+  .tk2 .tk-stub{position:static;flex-direction:column;justify-content:center;gap:1.6rem;padding:4.6rem 1.6rem 2.6rem;border-left:0;text-align:left}
+  .tk2 .tk-stub::before{left:auto;right:230px;top:20px;bottom:20px;border-top:0;border-left:2px dashed rgba(138,106,74,.55)}
+  .tk2 .tk-bars{width:120px;height:56px}
+  .tk2-leaf{left:18px;bottom:16px;width:66px}
+}
