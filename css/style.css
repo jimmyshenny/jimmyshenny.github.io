@@ -1097,3 +1097,7 @@ html[data-lang="en"] .go-rsvp b{font-size:1.15rem}
 .go-rsvp:active{transform:translateY(2px)}
 /* 英文倒數單位：四欄時字縮小，避免 MINUTES / SECONDS 擠在一起 */
 .tk2 .tk-count .l-en{font-size:12px;letter-spacing:.06em}
+
+/* RSVP 完成印章：上下多留空間，旋轉後的角不會被裁掉 */
+#rsvp-done{padding:2.2rem 0 .6rem}
+#rsvp-done .stamp{margin-bottom:1.6rem}
