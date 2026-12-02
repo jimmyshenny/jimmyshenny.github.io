@@ -1113,3 +1113,12 @@ html[data-lang="en"] .go-rsvp b{font-size:1.15rem}
 /* 手機英文：四欄單位字縮小，避免 MINUTES、SECONDS 黏在一起 */
 @media(max-width:699px){html[data-lang="en"] .tk-classic .tk-count .l-en{font-size:12px;letter-spacing:.04em}}
 @media(min-width:700px){.ticket-wrap{max-width:800px}}
+
+/* 紙膠帶：深咖啡素色＋和紙纖維紋理（不要條紋） */
+.scrap .washi-tape{background-color:#4f3627;opacity:.94;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='60'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.55 .35' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),
+    var(--grain),
+    linear-gradient(180deg,rgba(255,240,220,.1),rgba(0,0,0,.08));
+  background-size:160px 60px,auto,100% 100%;
+  box-shadow:0 1px 3px rgba(40,25,10,.3)}
