@@ -1000,3 +1000,48 @@ html[data-lang="zh"] .tk-btn{letter-spacing:.12em;font-family:"Noto Serif TC",se
 /* 婚禮結束後的感謝文字（取代倒數） */
 .tk-count.tk-thanks{display:block;padding:1.1rem .5rem}
 .tk-count.tk-thanks p{margin:0;font:500 clamp(1.05rem,4.6vw,1.35rem)/1.6 var(--serif);letter-spacing:.08em;color:var(--olive-dark)}
+
+/* ===== 倒數車票 v2：郵票邊、飛機愛心航線、葉子、條碼（手機優先，所有尺寸同版型） ===== */
+.ticket-wrap{max-width:560px}
+.ticket.tk2{--edges:radial-gradient(circle at 11px 0,#0000 6.5px,#000 7.2px) 0 0/22px 100% repeat-x,
+    radial-gradient(circle at 11px 100%,#0000 6.5px,#000 7.2px) 0 0/22px 100% repeat-x,
+    radial-gradient(circle at 0 11px,#0000 6.5px,#000 7.2px) 0 0/100% 22px repeat-y,
+    radial-gradient(circle at 100% 11px,#0000 6.5px,#000 7.2px) 0 0/100% 22px repeat-y;
+  display:block;background:#f4ece0 var(--grain);
+  -webkit-mask:var(--edges);-webkit-mask-composite:source-in;mask:var(--edges);mask-composite:intersect}
+.ticket.tk2::before{inset:15px;border:1px solid rgba(138,106,74,.55)}
+.ticket.tk2::after{inset:20px;border:1px solid rgba(138,106,74,.35)}
+.tk2 .tk-main{padding:clamp(4.2rem,17vw,5rem) 1.6rem 1.3rem}
+.tk2 .tk-title{margin:0;font:600 clamp(1.7rem,7.6vw,2.5rem)/1.1 "Bodoni Moda","Cormorant Garamond",serif;letter-spacing:.24em;padding-left:.24em;color:var(--olive-dark)}
+.tk2 .tk-date{display:flex;align-items:center;gap:.9rem;margin:.7rem 0 0;font:600 clamp(1.05rem,4.6vw,1.4rem)/1 "Bodoni Moda",var(--serif);letter-spacing:.22em;color:var(--brown)}
+.tk2 .tk-date span{padding-left:.22em}
+.tk2 .tk-date i{flex:1;height:1px;background:rgba(138,106,74,.55)}
+.tk2 .tk-count{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:1rem;border:0}
+.tk2 .tk-count>div{padding:.25rem 0 .1rem}
+.tk2 .tk-count>div+div{border-left:1px solid rgba(138,106,74,.45);border-top:0}
+.tk2 .tk-count b{font:600 clamp(2.1rem,10.2vw,3.5rem)/1.05 "Bodoni Moda","Cormorant Garamond",serif;letter-spacing:-.01em}
+.tk2 .tk-count span{margin-top:.45rem;font-size:clamp(1rem,4.4vw,1.25rem);color:var(--brown)}
+.tk2 .tk-count .l-en{font-size:13px;letter-spacing:.14em}
+@media(max-width:389px){.tk2 .tk-count{grid-template-columns:repeat(4,minmax(0,1fr))}.tk2 .tk-count>div:nth-child(3){border-left:1px solid rgba(138,106,74,.45)}.tk2 .tk-count>div:nth-child(n+3){border-top:0}}
+.tk2 .tk-count.tk-thanks{padding:1.2rem .5rem .6rem}
+
+.tk2 .tk-stub{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 2.2rem 1.7rem 4.6rem;min-height:0;
+  background:none;border-top:0;border-left:0}
+.tk2 .tk-stub::before{content:"";position:absolute;left:20px;right:20px;top:0;border-top:1.5px dashed rgba(138,106,74,.6)}
+.tk2 .tk2-times{margin:0;display:grid;gap:.5rem}
+.tk2 .tk2-times em{display:flex;align-items:center;gap:.6rem;font:500 clamp(1.05rem,4.6vw,1.3rem)/1.2 "Noto Serif TC",serif;font-style:normal;letter-spacing:.08em;color:var(--brown)}
+.tk2 .tk2-times em i{flex:none;width:1.5em;height:1.5em;display:grid;place-items:center;font-size:.95em;color:var(--brown)}
+.tk2 .tk2-times em .fa-ring{font-size:.9em}
+.tk2 .tk-bars{flex:none;width:clamp(68px,20vw,92px);height:clamp(56px,15vw,72px);opacity:.9;
+  background:repeating-linear-gradient(90deg,var(--olive) 0 3px,#0000 3px 5px,var(--olive) 5px 6px,#0000 6px 8px,var(--olive) 8px 12px,#0000 12px 14px,var(--olive) 14px 15px,#0000 15px 18px,var(--olive) 18px 20px,#0000 20px 23px)}
+.tk2-leaf{position:absolute;left:14px;bottom:14px;width:clamp(64px,18vw,88px);height:auto;transform:rotate(-4deg);transform-origin:bottom left;pointer-events:none;z-index:3}
+.tk2-leaf .stem{fill:none;stroke:#7c8a58;stroke-width:1.6;stroke-linecap:round;opacity:.85}
+.tk2-leaf .lf path{fill:#7d8f57}
+.tk2-leaf .lf path:nth-child(odd){fill:#93a26a}
+.tk2-post{position:absolute;top:26px;right:28px;width:50px;height:auto;z-index:3}
+.tk2-post path{fill:none;stroke:rgba(138,106,74,.5);stroke-width:1.4}
+.tk2-plane{position:absolute;top:30px;right:30px;width:clamp(112px,32vw,150px);height:auto;z-index:3}
+.tk2-plane .trail{fill:none;stroke:rgba(107,107,45,.7);stroke-width:2;stroke-dasharray:5 5;stroke-linecap:round}
+.tk2-plane .jet{fill:var(--olive-dark)}
+@media(max-width:389px){.tk2 .tk-stub{padding-left:3.8rem;padding-right:1.6rem}.tk2 .tk-main{padding-left:1.1rem;padding-right:1.1rem}}
+@media(min-width:700px){.ticket.tk2{grid-template-columns:none;grid-template-rows:none}.tk2 .tk-stub{border-left:0;justify-items:normal;text-align:left}}
