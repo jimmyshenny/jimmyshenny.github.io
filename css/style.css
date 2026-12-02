@@ -1086,7 +1086,7 @@ html[data-lang="en"] .info-sec .title.title-zh{font-size:clamp(1.8rem,7.4vw,2.4r
 
 /* 車票下方：前往填寫出席回覆（長方形文字按鈕，和左右下角的圓形浮動鈕區分；下方留白避免被浮動鈕擋住） */
 #countdown{padding-bottom:6.5rem}
-.go-rsvp{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:fit-content;max-width:calc(100% - 7.5rem);margin:2.4rem auto 0;padding:.8rem 1.6rem .85rem;
+.go-rsvp{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:fit-content;max-width:calc(100% - 7.5rem);margin:3.6rem auto 0;padding:.8rem 1.6rem .85rem;
   border:1.5px solid #e6c98f;border-radius:8px;background:#f3ecd9 var(--grain);color:var(--olive-dark);text-decoration:none;text-align:center;
   box-shadow:0 4px 12px rgba(18,18,4,.3);-webkit-tap-highlight-color:transparent}
 .go-rsvp small{font:500 .9rem/1.3 "Noto Serif TC",serif;letter-spacing:.06em;color:var(--brown)}
