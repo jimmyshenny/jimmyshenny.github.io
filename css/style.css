@@ -1128,3 +1128,64 @@ html[data-lang="en"] .go-rsvp b{font-size:1.15rem}
 @keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.panel-in{animation:none}}
 
+
+/* ===== 地圖與交通 v2：一張資訊卡（導航兩張小卡並排＋精簡交通說明），婚禮、婚宴同一套 ===== */
+.find-inner>.fp-card{margin-top:1rem}
+.fp-card{position:relative;padding:1rem;border:1px solid rgba(138,106,74,.35);border-radius:10px;background:#f8f3e6 var(--grain);color:var(--ink);text-align:left;box-shadow:0 2px 8px rgba(60,45,15,.08)}
+/* 小三角指向「地圖與交通」按鈕，讓展開內容和按鈕連在一起 */
+.fp-card::before{content:"";position:absolute;top:-7px;left:calc(3.4rem + 1.6rem);width:12px;height:12px;background:#f8f3e6;border-left:1px solid rgba(138,106,74,.35);border-top:1px solid rgba(138,106,74,.35);transform:rotate(45deg)}
+.fp-nav{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.fp-nav-btn{display:flex;align-items:center;gap:.6rem;min-height:56px;padding:.55rem .75rem;border:1px solid rgba(138,106,74,.4);border-radius:8px;background:#fffdf7;color:var(--olive-dark);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.fp-nav-btn:active{transform:translateY(1px)}
+.fp-nav-btn>i{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--olive);color:#f3ecd9;font-size:.9rem}
+.fp-nav-btn b{display:block;font:600 1rem/1.25 var(--serif);letter-spacing:.02em}
+html[data-lang="zh"] .fp-nav-btn b .l-zh{font-family:"Noto Serif TC",serif}
+.fp-nav-btn small{display:block;font:500 .85rem/1.3 "Noto Serif TC",serif;letter-spacing:.06em;color:var(--brown)}
+html[data-lang="en"] .fp-nav-btn small{font-family:var(--serif)}
+.fp-sec{margin-top:1rem;padding-top:.9rem;border-top:1px dotted rgba(138,106,74,.5)}
+.fp-sec h4{display:flex;align-items:center;gap:.5rem;margin:0 0 .35rem;font:600 1rem/1.4 "Noto Serif TC",serif;letter-spacing:.1em;color:var(--olive-dark)}
+html[data-lang="en"] .fp-sec h4{font-family:var(--serif);letter-spacing:.04em}
+.fp-sec h4 i{width:1.2rem;text-align:center;color:var(--olive);font-size:.95rem}
+.fp-sec p{margin:0 0 .5rem;font-size:1rem;line-height:1.7;letter-spacing:.03em;color:var(--olive-dark)}
+.fp-sec p:last-child{margin-bottom:0}
+.fp-sec p b{display:block;font-weight:600;color:var(--brown);font-size:.95rem}
+.fp-steps{margin:.3rem 0 .2rem;padding:0;list-style:none;counter-reset:st}
+.fp-steps li{position:relative;padding-left:1.9rem;margin:.35rem 0;font-size:1rem;line-height:1.6;color:var(--olive-dark);counter-increment:st}
+.fp-steps li::before{content:counter(st);position:absolute;left:0;top:.15rem;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--olive);color:#f3ecd9;font:600 .8rem/1.35rem var(--serif);text-align:center}
+.fp-img{display:block;width:100%;margin-top:.7rem;border-radius:6px;border:1px solid rgba(138,106,74,.25)}
+.banquet .fp-card,.banquet .fp-card p,.banquet .fp-steps li{color:var(--olive-dark)}
+/* 婚宴的地點欄位置不同：三角跟著按鈕 */
+.banquet .fp-card::before{left:calc(3.4rem + 1.6rem)}
+.info-list .fp-steps li{display:block;align-items:initial;gap:0;padding:0 0 0 1.9rem;border:0;margin:.35rem 0}
+.fp-nav-btn b{font-size:1.05rem}
+
+/* ===== 地圖與交通 v2：復古旅行元素（航空郵件條紋、郵票、打字機字、票根式導航卡） ===== */
+.fp-card{padding:1.3rem 1rem 1rem;overflow:hidden;border-color:rgba(138,106,74,.45);background:#f7f1e0 var(--grain)}
+.fp-card::before{display:none}
+.fp-edge{position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(135deg,var(--olive) 0 10px,#f7f1e0 10px 16px,var(--brown) 16px 26px,#f7f1e0 26px 32px)}
+.fp-head{display:flex;align-items:center;justify-content:space-between;margin:.3rem 0 .8rem}
+.fp-kicker{display:flex;align-items:center;gap:.45rem;margin:0;font:400 16px "Special Elite","Courier New",monospace;letter-spacing:.14em;color:var(--brown)}
+.fp-kicker i{color:var(--olive)}
+.fp-stamp{width:44px;height:52px;display:grid;place-items:center;align-content:center;gap:.1rem;transform:rotate(4deg);background:#fffdf7;color:var(--olive);
+  border:2px dotted rgba(138,106,74,.7);outline:1px solid rgba(138,106,74,.35);outline-offset:-6px}
+.fp-stamp i{font-size:.95rem}
+.fp-stamp small{font:400 12px "Special Elite","Courier New",monospace;color:var(--brown)}
+.fp-tw{font:400 13px/1.3 "Special Elite","Courier New",monospace!important;letter-spacing:.08em;color:var(--brown)}
+/* 導航卡：票根造型（左右半圓缺口＋內虛線） */
+.fp-nav-btn{position:relative;padding:.6rem .7rem .6rem .8rem;border:1.5px solid var(--brown);border-radius:6px;background:#fffdf7 var(--grain);
+  -webkit-mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) right/51% 100% no-repeat}
+.fp-nav-btn::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(138,106,74,.45);border-radius:3px;pointer-events:none}
+.fp-nav-btn>i{width:30px;height:30px;background:none;border:1.5px solid var(--olive);color:var(--olive)}
+.fp-nav-btn small.fp-tw{display:block;font-size:12px!important}
+.fp-nav-btn b{font:600 1rem/1.35 "Noto Serif TC",serif;letter-spacing:.06em}
+html[data-lang="en"] .fp-nav-btn b{font-family:var(--serif)}
+/* 路線段落：打字機編號＋虛線路線 */
+.fp-sec{border-top:1px dashed rgba(138,106,74,.55)}
+.fp-sec h4{flex-wrap:wrap;column-gap:.5rem;row-gap:0}
+.fp-sec h4 .fp-tw{order:-1;flex-basis:100%;margin-bottom:.1rem}
+.fp-sec h4 i{order:0}
+/* 地圖與交通按鈕：打開後顯示「收合」 */
+.map-toggle .mt-opened{display:none}
+.map-toggle.on .mt-closed{display:none}
+.map-toggle.on .mt-opened{display:inline}

@@ -37,7 +37,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-<link rel="stylesheet" href="css/style.css?v=109">
+<link rel="stylesheet" href="css/style.css?v=111">
 </head>
 <body class="locked">
 
@@ -97,39 +97,23 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
     <div class="info-wrap">
     <ul class="info-list" data-aos="fade-up">
       <li><i class="fa-regular fa-calendar-days"></i><div><h3><span class="l-zh">日期</span><span class="l-en">Date</span></h3><p><span class="l-zh">2027年2月27日 星期六</span><span class="l-en">Saturday, February 27, 2027</span></p></div></li>
-      <li data-hide="online"><i class="fa-solid fa-location-dot"></i><div><h3><span class="l-zh">地點</span><span class="l-en">Venue</span></h3><p><span class="l-zh">桃園市新屋區社子里社福路325號</span><span class="l-en">No. 325, Shefu Rd., Xinwu Dist., Taoyuan City</span></p><p class="addr l-en">桃園市新屋區社子里社福路325號</p><button class="map-toggle" id="map-toggle" type="button" aria-expanded="false" aria-controls="find-panel"><i class="fa-solid fa-map-location-dot"></i><span><span class="l-zh">地圖與交通</span><em class="en l-en">Map &amp; Directions</em></span><i class="fa-solid fa-chevron-down mt-arrow"></i></button></div>
-        <div class="find-panel" id="find-panel" data-hide="online"><div class="find-inner"><div class="travel" id="map">  <div class="transit" data-aos="fade-up">
-    <div class="acc-item">
-      <button class="acc-head" type="button" aria-expanded="false" aria-controls="acc-train"><span class="ah-l"><i class="fa-solid fa-train-subway ah-ico"></i><span><small class="l-en">ROUTE 01</small><span class="l-zh">搭火車前往</span><em class="en l-en">By Train</em></span></span><span class="acc-hint"><i class="fa-solid fa-play"></i><b>點擊展開</b></span></button>
-      <div class="acc-panel" id="acc-train"><div class="acc-inner"><div>
-        <p class="l-zh">搭乘火車至富岡火車站後，轉乘計程車（10分鐘路程）即可抵達婚禮場地。</p>
-        <p class="en-line l-en">Take the train to Fugang Station, then transfer to a taxi (about 10 minutes) to reach the venue.</p>
-      </div></div></div>
-    </div>
-    <div class="acc-item">
-      <button class="acc-head" type="button" aria-expanded="false" aria-controls="acc-car"><span class="ah-l"><i class="fa-solid fa-car-side ah-ico"></i><span><small class="l-en">ROUTE 02</small><span class="l-zh">自行開車前往</span><em class="en l-en">By Car</em></span></span><span class="acc-hint"><i class="fa-solid fa-play"></i><b>點擊展開</b></span></button>
-      <div class="acc-panel" id="acc-car"><div class="acc-inner"><div>
-        <h4><span class="l-zh">南下旅客（台北、基隆、桃園方向）</span><span class="en-line l-en">Southbound (from Taipei, Keelung, Taoyuan)</span></h4>
-        <p class="l-zh">建議由楊梅交流道下高速公路，依導航前往會場。</p>
-        <p class="en-line l-en">We recommend exiting the freeway at Yangmei Interchange, then following your GPS to the venue.</p>
-        <h4><span class="l-zh">北上旅客（新竹、苗栗、台中方向）</span><span class="en-line l-en">Northbound (from Hsinchu, Miaoli, Taichung)</span></h4>
-        <p class="l-zh">建議由幼獅交流道或楊梅交流道下高速公路，依導航前往會場。</p>
-        <p class="en-line l-en">We recommend exiting the freeway at Youshih Interchange or Yangmei Interchange, then following your GPS to the venue.</p>
-      </div></div></div>
-    </div>
-  </div>
-  <div class="postcard" data-aos="fade-up">
-    <div class="pc-edge" aria-hidden="true"></div>
-    <div class="pc-top">
-      <p class="pc-label"><i class="fa-solid fa-compass"></i><span class="l-en">DESTINATION</span><span class="l-zh">婚禮會場</span></p>
-      <div class="pc-stamp" aria-hidden="true"><i class="fa-solid fa-heart"></i><small>2027</small></div>
-    </div>
-    <p class="pc-route"><span>13:30 <span class="l-en">OPEN</span><span class="l-zh">入場</span></span><i></i><i class="fa-solid fa-location-dot"></i><i></i><span>14:30 <span class="l-en">WEDDING</span><span class="l-zh">婚禮</span></span></p>
-    <div class="cal-tags nav-tags">
-      <a class="cal-tag" id="btn-gmap" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow"></i><span><small>GOOGLE MAPS</small><b><span class="l-zh">立即導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
-      <a class="cal-tag" id="btn-amap" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i><span><small>APPLE MAPS</small><b><span class="l-zh">Apple 地圖導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
-    </div>
-  </div>
+      <li data-hide="online"><i class="fa-solid fa-location-dot"></i><div><h3><span class="l-zh">地點</span><span class="l-en">Venue</span></h3><p><span class="l-zh">桃園市新屋區社子里社福路325號</span><span class="l-en">No. 325, Shefu Rd., Xinwu Dist., Taoyuan City</span></p><p class="addr l-en">桃園市新屋區社子里社福路325號</p><button class="map-toggle" id="map-toggle" type="button" aria-expanded="false" aria-controls="find-panel"><i class="fa-solid fa-map-location-dot"></i><span class="mt-closed"><span class="l-zh">地圖與交通</span><em class="en l-en">Map &amp; Directions</em></span><span class="mt-opened"><span class="l-zh">收合</span><em class="en l-en">Close</em></span><i class="fa-solid fa-chevron-down mt-arrow"></i></button></div>
+        <div class="find-panel" id="find-panel" data-hide="online"><div class="find-inner"><div class="fp-card" id="map">
+          <i class="fp-edge" aria-hidden="true"></i>
+          <div class="fp-head"><p class="fp-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i>ROUTE GUIDE</p><div class="fp-stamp" aria-hidden="true"><i class="fa-solid fa-heart"></i><small>2027</small></div></div>
+          <div class="fp-nav">
+            <a class="fp-nav-btn" id="btn-gmap" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span><small class="fp-tw">GOOGLE MAPS</small><b><span class="l-zh">開始導航</span><span class="l-en">Navigate</span></b></span></a>
+            <a class="fp-nav-btn" id="btn-amap" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i><span><small class="fp-tw">APPLE MAPS</small><b><span class="l-zh">開始導航</span><span class="l-en">Navigate</span></b></span></a>
+          </div>
+          <div class="fp-sec">
+            <h4><i class="fa-solid fa-train-subway" aria-hidden="true"></i><small class="fp-tw">ROUTE 01</small><span class="l-zh">搭火車</span><span class="l-en">By Train</span></h4>
+            <p><span class="l-zh">搭到富岡火車站，再轉搭計程車約 10 分鐘即可抵達。</span><span class="l-en">Take the train to Fugang Station, then a 10-minute taxi ride to the venue.</span></p>
+          </div>
+          <div class="fp-sec">
+            <h4><i class="fa-solid fa-car-side" aria-hidden="true"></i><small class="fp-tw">ROUTE 02</small><span class="l-zh">自行開車</span><span class="l-en">By Car</span></h4>
+            <p><b><span class="l-zh">南下（台北、基隆、桃園）</span><span class="l-en">Southbound (from Taipei, Keelung, Taoyuan)</span></b><span class="l-zh">建議由楊梅交流道下，依導航前往會場。</span><span class="l-en">Exit at Yangmei Interchange, then follow your GPS.</span></p>
+            <p><b><span class="l-zh">北上（新竹、苗栗、台中）</span><span class="l-en">Northbound (from Hsinchu, Miaoli, Taichung)</span></b><span class="l-zh">建議由幼獅或楊梅交流道下，依導航前往會場。</span><span class="l-en">Exit at Youshih or Yangmei Interchange, then follow your GPS.</span></p>
+          </div>
         </div></div></div></li>
       <li data-only="online"><i class="fa-solid fa-video"></i><div><h3><span class="l-zh">線上婚禮</span><span class="l-en">Online Wedding</span></h3><div class="zoom-info" data-zoom></div></div></li>
       <li><i class="fa-regular fa-gem"></i><div><h3><span class="l-zh">婚禮演講</span><span class="l-en">Wedding Talk</span></h3><p>14:30</p></div></li>
@@ -153,27 +137,24 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
     <ul class="info-list" data-aos="fade-up">
       <li><i class="fa-regular fa-calendar-days"></i><div><h3><span class="l-zh">日期</span><span class="l-en">Date</span></h3><p><span class="l-zh">2027年2月27日</span><span class="l-en">February 27, 2027</span></p></div></li>
       <li><i class="fa-regular fa-clock"></i><div><h3><span class="l-zh">時間</span><span class="l-en">Time</span></h3><p><span class="l-zh">17:30 入場</span><span class="l-en">Doors open at 17:30</span></p></div></li>
-      <li><i class="fa-solid fa-utensils"></i><div><h3><span class="l-zh">地點</span><span class="l-en">Venue</span></h3><p><span class="l-zh">春耕餐廳</span><span class="l-en">Chun Geng Restaurant</span></p><p class="addr"><span class="l-zh">新竹縣竹北市莊敬北路326號</span><span class="l-en">No. 326, Zhuangjing N. Rd., Zhubei City, Hsinchu County</span></p><p class="addr l-en">春耕餐廳．新竹縣竹北市莊敬北路326號</p><button class="map-toggle" id="banquet-toggle" type="button" aria-expanded="false" aria-controls="banquet-panel"><i class="fa-solid fa-map-location-dot"></i><span><span class="l-zh">地圖與交通</span><em class="en l-en">Map &amp; Directions</em></span><i class="fa-solid fa-chevron-down mt-arrow"></i></button></div>
-        <div class="find-panel" id="banquet-panel"><div class="find-inner"><div class="banquet-nav">
-<div class="acc-item">
-      <button class="acc-head" type="button" aria-expanded="false" aria-controls="acc-parking"><span class="ah-l"><i class="fa-solid fa-square-parking ah-ico"></i><span><small class="l-en">PARKING</small><span class="l-zh">交通／停車資訊</span><em class="en l-en">Parking</em></span></span><span class="acc-hint"><i class="fa-solid fa-play"></i><b>點擊展開</b></span></button>
-      <div class="acc-panel" id="acc-parking"><div class="acc-inner"><div>
-        <p class="l-zh">春耕專屬停車場在餐廳對面。</p>
-        <p class="en-line l-en">The restaurant's own parking lot is directly across from the restaurant.</p>
-        <ol class="park-steps">
-          <li><b class="l-zh">入場停車</b><span class="en-line l-en">Park when you arrive.</span></li>
-          <li><b class="l-zh">用餐後至櫃台領取停車代幣</b><span class="en-line l-en">After the meal, collect a parking token at the front desk.</span></li>
-          <li><b class="l-zh">離場時投入停車代幣</b><span class="en-line l-en">Insert the token when you leave.</span></li>
-        </ol>
-        <figure class="entrance parking-fig">
-          <img src="assets/images/parking.jpg" alt="停車場說明圖" loading="lazy" onerror="this.closest('figure').remove()">
-        </figure>
-      </div></div></div>
-    </div>
-<div class="cal-tags nav-tags">
-      <a class="cal-tag" id="btn-bq-gmap" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow"></i><span><small>GOOGLE MAPS</small><b><span class="l-zh">立即導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
-      <a class="cal-tag" id="btn-bq-amap" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i><span><small>APPLE MAPS</small><b><span class="l-zh">Apple 地圖導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
-    </div>
+      <li><i class="fa-solid fa-utensils"></i><div><h3><span class="l-zh">地點</span><span class="l-en">Venue</span></h3><p><span class="l-zh">春耕餐廳</span><span class="l-en">Chun Geng Restaurant</span></p><p class="addr"><span class="l-zh">新竹縣竹北市莊敬北路326號</span><span class="l-en">No. 326, Zhuangjing N. Rd., Zhubei City, Hsinchu County</span></p><p class="addr l-en">春耕餐廳．新竹縣竹北市莊敬北路326號</p><button class="map-toggle" id="banquet-toggle" type="button" aria-expanded="false" aria-controls="banquet-panel"><i class="fa-solid fa-map-location-dot"></i><span class="mt-closed"><span class="l-zh">地圖與交通</span><em class="en l-en">Map &amp; Directions</em></span><span class="mt-opened"><span class="l-zh">收合</span><em class="en l-en">Close</em></span><i class="fa-solid fa-chevron-down mt-arrow"></i></button></div>
+        <div class="find-panel" id="banquet-panel"><div class="find-inner"><div class="fp-card">
+          <i class="fp-edge" aria-hidden="true"></i>
+          <div class="fp-head"><p class="fp-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i>ROUTE GUIDE</p><div class="fp-stamp" aria-hidden="true"><i class="fa-solid fa-heart"></i><small>2027</small></div></div>
+          <div class="fp-nav">
+            <a class="fp-nav-btn" id="btn-bq-gmap" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span><small class="fp-tw">GOOGLE MAPS</small><b><span class="l-zh">開始導航</span><span class="l-en">Navigate</span></b></span></a>
+            <a class="fp-nav-btn" id="btn-bq-amap" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i><span><small class="fp-tw">APPLE MAPS</small><b><span class="l-zh">開始導航</span><span class="l-en">Navigate</span></b></span></a>
+          </div>
+          <div class="fp-sec">
+            <h4><i class="fa-solid fa-square-parking" aria-hidden="true"></i><small class="fp-tw">PARKING</small><span class="l-zh">停車資訊</span><span class="l-en">Parking Lot</span></h4>
+            <p><span class="l-zh">春耕專屬停車場在餐廳對面。</span><span class="l-en">The restaurant's own parking lot is directly across the street.</span></p>
+            <ol class="fp-steps">
+              <li><span class="l-zh">入場停車</span><span class="l-en">Park when you arrive.</span></li>
+              <li><span class="l-zh">用餐後至櫃台領取停車代幣</span><span class="l-en">After the meal, get a parking token at the front desk.</span></li>
+              <li><span class="l-zh">離場時投入停車代幣</span><span class="l-en">Insert the token when you leave.</span></li>
+            </ol>
+            <img class="fp-img" src="assets/images/parking.jpg" alt="停車場位置圖 Parking map" loading="lazy" onerror="this.remove()">
+          </div>
         </div></div></div></li>
     </ul>
     <div class="bq-tl" data-aos="fade-up">
