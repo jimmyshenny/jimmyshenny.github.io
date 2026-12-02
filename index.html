@@ -37,7 +37,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-<link rel="stylesheet" href="css/style.css?v=88">
+<link rel="stylesheet" href="css/style.css?v=89">
 </head>
 <body class="locked">
 
@@ -98,21 +98,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
     <ul class="info-list" data-aos="fade-up">
       <li><i class="fa-regular fa-calendar-days"></i><div><h3><span class="l-zh">日期</span><span class="l-en">Date</span></h3><p><span class="l-zh">2027年2月27日 星期六</span><span class="l-en">Saturday, February 27, 2027</span></p></div></li>
       <li data-hide="online"><i class="fa-solid fa-location-dot"></i><div><h3><span class="l-zh">地點</span><span class="l-en">Venue</span></h3><p><span class="l-zh">桃園市新屋區社子里社福路325號</span><span class="l-en">No. 325, Shefu Rd., Xinwu Dist., Taoyuan City</span></p><p class="addr l-en">桃園市新屋區社子里社福路325號</p><button class="map-toggle" id="map-toggle" type="button" aria-expanded="false" aria-controls="find-panel"><i class="fa-solid fa-map-location-dot"></i><span><span class="l-zh">地圖與交通</span><em class="en l-en">Map &amp; Directions</em></span><i class="fa-solid fa-chevron-down mt-arrow"></i></button></div>
-        <div class="find-panel" id="find-panel" data-hide="online"><div class="find-inner"><div class="travel" id="map">  <div class="postcard" data-aos="fade-up">
-    <div class="pc-edge" aria-hidden="true"></div>
-    <div class="pc-top">
-      <p class="pc-label"><i class="fa-solid fa-compass"></i><span class="l-en">DESTINATION</span><span class="l-zh">婚禮會場</span></p>
-      <div class="pc-stamp" aria-hidden="true"><i class="fa-solid fa-heart"></i><small>2027</small></div>
-    </div>
-    <p class="pc-route"><span>13:30 <span class="l-en">OPEN</span><span class="l-zh">入場</span></span><i></i><i class="fa-solid fa-location-dot"></i><i></i><span>14:30 <span class="l-en">WEDDING</span><span class="l-zh">婚禮</span></span></p>
-    <div class="cal-tags nav-tags">
-      <a class="cal-tag" id="btn-gmap" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow"></i><span><small>GOOGLE MAPS</small><b><span class="l-zh">立即導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
-      <a class="cal-tag" id="btn-amap" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i><span><small>APPLE MAPS</small><b><span class="l-zh">Apple 地圖導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
-    </div>
-  </div>
-
-  <div class="transit" data-aos="fade-up">
-    <h3 class="transit-title"><span class="l-en">HOW TO GET THERE</span><b class="l-zh">交通資訊</b><b class="l-en">Getting There</b></h3>
+        <div class="find-panel" id="find-panel" data-hide="online"><div class="find-inner"><div class="travel" id="map">  <div class="transit" data-aos="fade-up">
     <div class="acc-item">
       <button class="acc-head" type="button" aria-expanded="false" aria-controls="acc-train"><span class="ah-l"><i class="fa-solid fa-train-subway ah-ico"></i><span><small class="l-en">ROUTE 01</small><span class="l-zh">搭火車前往</span><em class="en l-en">By Train</em></span></span><span class="acc-hint"><i class="fa-solid fa-play"></i><b>點擊展開</b></span></button>
       <div class="acc-panel" id="acc-train"><div class="acc-inner"><div>
@@ -135,6 +121,18 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
       <figcaption><span class="l-en">ENTRANCE</span><span class="l-zh">入口照片</span></figcaption>
       <img src="assets/images/entrance.jpg" alt="會場入口" loading="lazy" onerror="this.closest('figure').remove()">
     </figure>
+  </div>
+  <div class="postcard" data-aos="fade-up">
+    <div class="pc-edge" aria-hidden="true"></div>
+    <div class="pc-top">
+      <p class="pc-label"><i class="fa-solid fa-compass"></i><span class="l-en">DESTINATION</span><span class="l-zh">婚禮會場</span></p>
+      <div class="pc-stamp" aria-hidden="true"><i class="fa-solid fa-heart"></i><small>2027</small></div>
+    </div>
+    <p class="pc-route"><span>13:30 <span class="l-en">OPEN</span><span class="l-zh">入場</span></span><i></i><i class="fa-solid fa-location-dot"></i><i></i><span>14:30 <span class="l-en">WEDDING</span><span class="l-zh">婚禮</span></span></p>
+    <div class="cal-tags nav-tags">
+      <a class="cal-tag" id="btn-gmap" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow"></i><span><small>GOOGLE MAPS</small><b><span class="l-zh">立即導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
+      <a class="cal-tag" id="btn-amap" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i><span><small>APPLE MAPS</small><b><span class="l-zh">Apple 地圖導航</span><span class="l-en">Navigate</span></b></span><i class="fa-solid fa-angle-right go"></i></a>
+    </div>
   </div>
         </div></div></div></li>
       <li data-only="online"><i class="fa-solid fa-video"></i><div><h3><span class="l-zh">線上婚禮</span><span class="l-en">Online Wedding</span></h3><div class="zoom-info" data-zoom></div></div></li>

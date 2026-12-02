@@ -992,3 +992,7 @@ html[data-lang="zh"] .opt span{font-weight:600;font-size:17px}
 html[data-lang="zh"] .tk-btn{letter-spacing:.12em;font-family:"Noto Serif TC",serif}
 .tk-count span span{margin-top:0}
 
+
+/* 交通按鈕在上、導航卡片在下 */
+.find-inner .transit{margin-top:0}
+.find-inner .transit+.postcard{margin-top:2.2rem}
