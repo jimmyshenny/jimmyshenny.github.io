@@ -201,12 +201,13 @@ const JOIN_OPTS = {
     { v: "decline", en: "Regretfully Decline", zh: "遺憾無法出席" }
   ]
 };
+/* 出席回覆說明：每個元素一行 */
 const FAMILY_ZH = "（受邀家人可填寫同一張）";
-const FAMILY_EN = "Invited family members may fill out one form together.";
+const FAMILY_EN = "(Invited family members may fill out one form together.)";
 const RSVP_SUB = {
-  ceremony: ["誠摯地邀請你來參加我們的婚禮！請填寫下列表單。" + FAMILY_ZH, "We warmly invite you to our wedding! Please fill out the form below. " + FAMILY_EN],
-  feast: ["誠摯地邀請你來參加我們的婚禮！請填寫下列表單。" + FAMILY_ZH, "We warmly invite you to our wedding! Please fill out the form below. " + FAMILY_EN],
-  online: ["因為現場座位有限，我們很想誠摯地邀請你線上參加我們的婚禮！請填寫下列表單。" + FAMILY_ZH, "Seating at the venue is limited, so we'd love to invite you to join our wedding online! Please fill out the form below. " + FAMILY_EN]
+  ceremony: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["We warmly invite you to our wedding!", "Please fill out the form below.", FAMILY_EN]],
+  feast: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["We warmly invite you to our wedding!", "Please fill out the form below.", FAMILY_EN]],
+  online: [["因為現場座位有限，", "我們很想誠摯地邀請你", "線上參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["Seating at the venue is limited, so we'd love to invite you to join our wedding online!", "Please fill out the form below.", FAMILY_EN]]
 };
 
 (function initRsvp() {
@@ -219,7 +220,12 @@ const RSVP_SUB = {
   const review = $("#rsvp-review"), done = $("#rsvp-done");
   const optOf = (v) => opts.find((o) => o.v === v);
   const subBox = $("#rsvp-sub");
-  const setSub = () => { subBox.textContent = T(RSVP_SUB[INVITE][0], RSVP_SUB[INVITE][1]); };
+  const setSub = () => {
+    subBox.textContent = "";
+    T(RSVP_SUB[INVITE][0], RSVP_SUB[INVITE][1]).forEach((line) => {
+      const sp = document.createElement("span"); sp.className = "sub-line"; sp.textContent = line; subBox.appendChild(sp);
+    });
+  };
   setSub();
   const notesZh = $("#notes-zh");
 

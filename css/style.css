@@ -1075,3 +1075,6 @@ html[data-lang="en"] .bq-tl-ttl{letter-spacing:.1em}
   .banquet .info-wrap{align-items:start}
   .bq-tl{padding:1rem 0 0 1.6rem}
 }
+
+/* 出席回覆說明：分行排版 */
+.tag-sub .sub-line{display:block;text-wrap:balance}
