@@ -1101,3 +1101,15 @@ html[data-lang="en"] .go-rsvp b{font-size:1.15rem}
 /* RSVP 完成印章：上下多留空間，旋轉後的角不會被裁掉 */
 #rsvp-done{padding:2.2rem 0 .6rem}
 #rsvp-done .stamp{margin-bottom:1.6rem}
+
+/* ===== 倒數車票：回到最初版（英文為主，天時分秒、入場婚禮依語言切換） ===== */
+.tk-classic .tk-main{padding-top:2.1rem}
+.tk-classic .tk-title{margin-top:.5rem}
+.tk-classic .tk-stub p em{display:block}
+.tk-classic .tk-stub .l-zh{letter-spacing:.1em}
+.tk-classic .tk-count .l-zh{letter-spacing:.1em}
+.tk-top-more{display:none}
+@media(min-width:700px){.tk-top-more{display:inline}}
+/* 手機英文：四欄單位字縮小，避免 MINUTES、SECONDS 黏在一起 */
+@media(max-width:699px){html[data-lang="en"] .tk-classic .tk-count .l-en{font-size:12px;letter-spacing:.04em}}
+@media(min-width:700px){.ticket-wrap{max-width:800px}}
