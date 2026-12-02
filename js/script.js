@@ -16,7 +16,7 @@ const FORM_ENTRY = { name: "entry.151767687", phone: "entry.836183749", email: "
 };
 
 const WEDDING = {
-  title: "哲鳴 & 心萱 婚禮",
+  title: "💍 哲鳴 & 心萱｜Wedding Day",
   address: "桃園市新屋區社子里社福路325號",
   start: "20270227T143000",
   end: "20270227T170000",
