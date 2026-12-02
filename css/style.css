@@ -1123,10 +1123,6 @@ html[data-lang="en"] .go-rsvp b{font-size:1.15rem}
   background-size:160px 60px,auto,100% 100%;
   box-shadow:0 1px 3px rgba(40,25,10,.3)}
 
-/* RSVP 切換：新內容淡入上移 */
-.panel-in{animation:panelIn .5s ease .15s both}
-@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.panel-in{animation:none}}
 
 
 /* ===== 地圖與交通 v2：一張資訊卡（導航兩張小卡並排＋精簡交通說明），婚禮、婚宴同一套 ===== */
