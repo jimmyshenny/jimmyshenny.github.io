@@ -312,6 +312,17 @@ const RSVP_SUB = {
     done.hidden = which !== "done";
     done.classList.toggle("show", which === "done");
     stage.scrollIntoView({ behavior: "smooth", block: "start" });
+    repaintShadow();
+  };
+  /* Safari 內容變短後不會重畫 drop-shadow，吊牌下方會殘留舊陰影框：關掉陰影一瞬間再開回來，強制重畫 */
+  const repaintShadow = () => {
+    const kick = () => {
+      stage.style.filter = "none";
+      requestAnimationFrame(() => requestAnimationFrame(() => { stage.style.filter = ""; }));
+    };
+    kick();
+    setTimeout(kick, 450);
+    setTimeout(kick, 1000);
   };
 
   form.addEventListener("submit", (e) => {
