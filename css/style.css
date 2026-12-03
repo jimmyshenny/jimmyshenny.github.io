@@ -1185,3 +1185,7 @@ html[data-lang="en"] .fp-nav-btn b{font-family:var(--serif)}
 .map-toggle .mt-opened{display:none}
 .map-toggle.on .mt-closed{display:none}
 .map-toggle.on .mt-opened{display:inline}
+
+/* 提示字與信封標題也可點擊開啟 */
+.env2-hint,.env3-zh,.env3-en{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.env3.open .env3-zh,.env3.open .env3-en,.env2.open .env2-hint{pointer-events:none}

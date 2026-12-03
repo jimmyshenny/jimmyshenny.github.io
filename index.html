@@ -37,7 +37,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-<link rel="stylesheet" href="css/style.css?v=112">
+<link rel="stylesheet" href="css/style.css?v=113">
 </head>
 <body class="locked">
 
@@ -76,6 +76,10 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
       window.scrollTo(0, 0);
       if (window.AOS && AOS.refresh) AOS.refresh();
     }, 1700);
+  });
+  /* 點「點擊開啟邀請函」提示字、信封上的名字與「婚禮邀請函」也能打開（語言切換按鈕除外） */
+  document.querySelectorAll(".env2-hint, .env3-zh, .env3-en").forEach(function (el) {
+    el.addEventListener("click", function () { btn.click(); });
   });
 })();
 </script>
