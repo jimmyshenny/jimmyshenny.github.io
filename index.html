@@ -214,6 +214,14 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
               <label class="lbl" for="rsvp-comp"><span class="k l-en">COMPANIONS</span><span class="l-zh">同行者姓名</span></label>
               <input id="rsvp-comp" type="text" maxlength="80" placeholder="填寫所有同行者的姓名" data-ph-en="Names of everyone coming with you">
             </div>
+            <fieldset class="fld" id="drive-fld" hidden>
+              <legend class="lbl"><span class="k l-en">DRIVING</span><span class="l-zh">是否會自行開車前往</span><span class="l-en">Will you be driving to the venue?</span></legend>
+              <div class="chips" id="drive-chips">
+                <label class="chip"><input type="radio" name="drive" value="會開車"><span><span class="l-zh">會開車</span><span class="l-en">Yes, I'll drive</span></span></label>
+                <label class="chip"><input type="radio" name="drive" value="不會開車"><span><span class="l-zh">不會開車</span><span class="l-en">No</span></span></label>
+              </div>
+              <p class="err" data-for="drive"></p>
+            </fieldset>
             <fieldset class="fld" id="ride-fld" hidden>
               <legend class="lbl"><span class="k l-en">TRANSPORT</span><span class="l-zh">是否需要幫忙協調新屋（婚禮）－竹北（婚宴）的交通</span><span class="l-en">Need help with a ride from Xinwu (wedding) to Zhubei (reception)?</span></legend>
               <div class="chips" id="ride-chips">
@@ -389,7 +397,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
   apply();
 })();
 </script>
-<script src="js/script.js?v=44"></script>
+<script src="js/script.js?v=45"></script>
 
 <script>
 /* 車票下方「前往填寫出席回覆」：平滑捲回 RSVP 區塊 */

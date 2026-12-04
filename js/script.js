@@ -12,7 +12,8 @@ const FORM_ENTRY = { name: "entry.151767687", phone: "entry.836183749", email: "
   mode: "entry.1755009130",    // 出席方式（簡答題）
   invite: "entry.1393620551",  // 邀請類型（簡答題）
   ride: "entry.609793453",     // 交通協調（簡答題）
-  comp: "entry.950970841"      // 同行者（簡答題）
+  comp: "entry.950970841",     // 同行者（簡答題）
+  drive: "entry.587385258"     // 自行開車（選擇題：會開車／不會開車）
 };
 
 const WEDDING = {
@@ -215,8 +216,8 @@ const RSVP_SUB = {
   if (!form) return;
   const opts = JOIN_OPTS[INVITE];
   const max = 6;
-  const st = { join: "", ride: "", count: 1 };
-  const yes = $("#yes-only"), compFld = $("#comp-fld"), countFld = $("#count-fld"), rideFld = $("#ride-fld");
+  const st = { join: "", ride: "", drive: "", count: 1 };
+  const yes = $("#yes-only"), compFld = $("#comp-fld"), countFld = $("#count-fld"), rideFld = $("#ride-fld"), driveFld = $("#drive-fld");
   const review = $("#rsvp-review"), done = $("#rsvp-done");
   const optOf = (v) => opts.find((o) => o.v === v);
   const subBox = $("#rsvp-sub");
@@ -264,6 +265,7 @@ const RSVP_SUB = {
   const refresh = () => {
     yes.hidden = !attending();
     countFld.hidden = !inPerson();
+    driveFld.hidden = !inPerson();
     rideFld.hidden = !(INVITE === "feast" && st.join === "both");
     compFld.hidden = !(inPerson() && st.count > 1);
     notesZh.textContent = INVITE === "feast" && st.join === "both" ? T("想和我們說的話（飲食需求）", "Any dietary needs?") : T("想和我們說的話", "");
@@ -271,6 +273,7 @@ const RSVP_SUB = {
 
   form.addEventListener("change", (e) => {
     if (e.target.name === "join") { st.join = e.target.value; markOn("join"); refresh(); setErr("join", ""); }
+    if (e.target.name === "drive") { st.drive = e.target.value; markOn("drive"); setErr("drive", ""); }
     if (e.target.name === "ride") { st.ride = e.target.value; markOn("ride"); setErr("ride", ""); }
   });
   $("#rsvp-name").addEventListener("input", () => setErr("name", ""));
@@ -288,6 +291,7 @@ const RSVP_SUB = {
     join: st.join,
     label: st.join && st.join !== "decline" ? optOf(st.join).note : "",
     count: inPerson() ? st.count : (st.join === "online" ? 1 : 0),
+    drive: driveFld.hidden ? "" : st.drive,
     ride: rideFld.hidden ? "" : st.ride,
     comp: compFld.hidden ? "" : $("#rsvp-comp").value.trim(),
     contact: attending() ? $("#rsvp-contact").value.trim() : "",
@@ -297,9 +301,10 @@ const RSVP_SUB = {
   function validate() {
     const v = data();
     let first = null;
-    ["name", "join", "ride"].forEach((k) => setErr(k, ""));
+    ["name", "join", "drive", "ride"].forEach((k) => setErr(k, ""));
     if (!v.name) { setErr("name", T("請填寫姓名", "Please enter your name")); first = first || $("#rsvp-name"); }
     if (!v.join) { setErr("join", T("請選擇是否出席", "Please choose one")); first = first || form.querySelector(".opts"); }
+    if (!driveFld.hidden && !v.drive) { setErr("drive", T("請選擇一項", "Please choose one")); first = first || $("#drive-chips"); }
     if (!rideFld.hidden && !v.ride) { setErr("ride", T("請選擇一項", "Please choose one")); first = first || $("#ride-chips"); }
     if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
     return !first;
@@ -341,6 +346,7 @@ const RSVP_SUB = {
     const rows = [[T("姓名", "NAME"), v.name], [T("是否出席", "RSVP"), T(o.zh, o.en)]];
     if (v.join === "both" || v.join === "onsite") rows.push([T("出席人數", "GUESTS"), String(v.count)]);
     if (v.comp) rows.push([T("同行者", "COMPANIONS"), v.comp]);
+    if (v.drive) rows.push([T("自行開車", "DRIVING"), T(v.drive, v.drive === "會開車" ? "Yes, I'll drive" : "No")]);
     if (v.ride) rows.push([T("交通協調", "TRANSPORT"), T(v.ride, RIDE_EN[v.ride] || v.ride)]);
     if (v.contact) rows.push([T("聯絡方式", "CONTACT"), v.contact]);
     if (v.note) rows.push([T("想和我們說的話", "NOTES"), v.note]);
@@ -357,7 +363,7 @@ const RSVP_SUB = {
   document.addEventListener("langchange", () => {
     setSub();
     refresh();
-    ["name", "join", "ride"].forEach((k) => setErr(k, ""));
+    ["name", "join", "drive", "ride"].forEach((k) => setErr(k, ""));
     $("#send-err").textContent = "";
     if (!review.hidden) renderReview();
   });
@@ -384,6 +390,10 @@ const RSVP_SUB = {
     if (going) {
       if (FORM_ENTRY.mode) body.append(FORM_ENTRY.mode, v.label);
       else parts.push("出席方式：" + v.label);
+    }
+    if (v.drive) {
+      if (FORM_ENTRY.drive) body.append(FORM_ENTRY.drive, v.drive);
+      else parts.push("自行開車：" + v.drive);
     }
     if (v.ride) {
       if (FORM_ENTRY.ride) body.append(FORM_ENTRY.ride, v.ride);
@@ -421,7 +431,7 @@ const RSVP_SUB = {
 
   $("#btn-again").addEventListener("click", () => {
     form.reset();
-    st.join = ""; st.ride = ""; setCount(1);
+    st.join = ""; st.ride = ""; st.drive = ""; setCount(1);
     form.querySelectorAll(".on").forEach((n) => n.classList.remove("on"));
     refresh();
     show("form");
