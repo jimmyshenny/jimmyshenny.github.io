@@ -37,7 +37,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-<link rel="stylesheet" href="css/style.css?v=114">
+<link rel="stylesheet" href="css/style.css?v=115">
 </head>
 <body class="locked">
 
@@ -258,7 +258,14 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
           <h3 class="done-title l-en" id="done-title">Your tag is checked in!</h3>
           <p class="done-text l-en" id="done-text">Thank you for being part of our journey. We can't wait to celebrate with you!</p>
           <p class="done-zh l-zh" id="done-zh">謝謝你，婚禮當天見！</p>
-          <div class="zoom-box" id="done-zoom" hidden><p class="zoom-ttl"><span class="l-en">ZOOM DETAILS</span><span class="l-zh">Zoom 線上婚禮資訊</span></p><div data-zoom></div></div>
+          <div class="zoom-box" id="done-zoom" hidden><p class="zoom-ttl"><span class="l-en">ZOOM DETAILS</span><span class="l-zh">Zoom 線上婚禮資訊</span></p><div data-zoom></div>
+            <p class="zoom-hint"><span class="l-zh">存進行事曆，婚禮當天點開就能找到 Zoom 資訊：</span><span class="l-en">Save it to your calendar so the Zoom details are right there on the day:</span></p>
+            <div class="zoom-cal">
+              <a class="tk-btn ghost" id="btn-zoom-gcal" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> <span class="l-zh">Google 日曆</span><span class="l-en">Google</span></a>
+              <button class="tk-btn ghost" id="btn-zoom-ical" type="button"><i class="fa-brands fa-apple"></i> <span class="l-zh">Apple 日曆</span><span class="l-en">Apple</span></button>
+            </div>
+            <p class="zoom-hint" id="done-zoom-note"><span class="l-zh">我們也會再傳訊息給你 ♡</span><span class="l-en">We'll also send you a message before the day ♡</span></p>
+          </div>
           <button class="tk-btn ghost" type="button" id="btn-again"><span class="l-en">FILL IN AGAIN</span><span class="l-zh">重新填寫表單</span></button>
         </div>
       </div>
@@ -400,7 +407,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
   apply();
 })();
 </script>
-<script src="js/script.js?v=58"></script>
+<script src="js/script.js?v=59"></script>
 
 <script>
 /* 車票下方「前往填寫出席回覆」：平滑捲回 RSVP 區塊 */

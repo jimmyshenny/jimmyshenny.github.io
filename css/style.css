@@ -1189,3 +1189,8 @@ html[data-lang="en"] .fp-nav-btn b{font-family:var(--serif)}
 /* 提示字與信封標題也可點擊開啟 */
 .env2-hint,.env3-zh,.env3-en{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .env3.open .env3-zh,.env3.open .env3-en,.env2.open .env2-hint{pointer-events:none}
+
+/* RSVP 選線上後：加入行事曆按鈕 */
+.zoom-box .zoom-hint{margin:.7rem 0 .4rem;font-size:.92rem;color:var(--brown);word-break:normal}
+.zoom-cal{display:flex;gap:.5rem}
+.zoom-cal .tk-btn{flex:1;min-height:46px;padding:.5rem;font-size:.92rem;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:.35rem;text-decoration:none}

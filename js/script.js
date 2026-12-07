@@ -67,7 +67,7 @@ function fillZoom(box) {
 }
 document.querySelectorAll("[data-zoom]").forEach(fillZoom);
 document.addEventListener("langchange", () => document.querySelectorAll("[data-zoom]").forEach(fillZoom));
-const zoomText = () => [ZOOM.name && "Zoom: " + ZOOM.name, ZOOM.url && "Zoom: " + ZOOM.url, ZOOM.id && "ID: " + ZOOM.id, ZOOM.passcode && "Passcode: " + ZOOM.passcode].filter(Boolean).join(" ");
+const zoomText = () => [ZOOM.name && "Zoom 會議：" + ZOOM.name, ZOOM.url && "連結 Link: " + ZOOM.url, ZOOM.id && "會議 ID Meeting ID: " + ZOOM.id, ZOOM.passcode && "密碼 Passcode: " + ZOOM.passcode].filter(Boolean).join("\n");
 
 function toast(msg) {
   const t = $("#toast");
@@ -150,19 +150,19 @@ const BQ_ADDR = "新竹縣竹北市莊敬北路326號", BQ_NAME = "春耕餐廳"
 $("#btn-bq-gmap").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BQ_NAME + " " + BQ_ADDR)}`;
 $("#btn-bq-amap").href = `https://maps.apple.com/?q=${encodeURIComponent(BQ_NAME + " " + BQ_ADDR)}`;
 
-/* ===== 加入行事曆 ===== */
-const CAL_DESC = [
-  INVITE === "online" ? "線上婚禮（Zoom），婚禮演講 14:30" : "婚禮演講 14:30，13:30 開放入場",
-  INVITE === "feast" ? "婚宴 17:30 入場（春耕餐廳，新竹縣竹北市莊敬北路326號）" : "",
-  INVITE === "online" ? zoomText() : ""
+/* ===== 加入行事曆 =====
+   online=true：線上版（不放地點、附 Zoom 資訊）。RSVP 選「線上參與」後的按鈕也用這一版 */
+const calDesc = (online) => [
+  online ? "線上婚禮（Zoom），婚禮演講 14:30" : "婚禮演講 14:30，13:30 開放入場",
+  !online && INVITE === "feast" ? "婚宴 17:30 入場（春耕餐廳，新竹縣竹北市莊敬北路326號）" : "",
+  online ? zoomText() : ""
 ].filter(Boolean).join("\n");
-$("#btn-google-cal").href =
+const googleCalUrl = (online) =>
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
   `&text=${encodeURIComponent(WEDDING.title)}` +
   `&dates=${WEDDING.start}/${WEDDING.end}&ctz=${WEDDING.tz}` +
-  (INVITE === "online" ? "" : `&location=${q}`) + `&details=${encodeURIComponent(CAL_DESC)}`;
-
-$("#btn-ical").addEventListener("click", () => {
+  (online ? "" : `&location=${q}`) + `&details=${encodeURIComponent(calDesc(online))}`;
+function downloadIcs(online) {
   const ics = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Jimmy and Shenny//Wedding//ZH", "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
@@ -171,8 +171,8 @@ $("#btn-ical").addEventListener("click", () => {
     `DTSTART;TZID=${WEDDING.tz}:${WEDDING.start}`,
     `DTEND;TZID=${WEDDING.tz}:${WEDDING.end}`,
     `SUMMARY:${WEDDING.title}`,
-    ...(INVITE === "online" ? [] : [`LOCATION:${WEDDING.address}`]),
-    "DESCRIPTION:" + CAL_DESC.replace(/\n/g, "\\n"),
+    ...(online ? [] : [`LOCATION:${WEDDING.address}`]),
+    "DESCRIPTION:" + calDesc(online).replace(/\n/g, "\\n"),
     "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:明天是哲鳴 & 心萱的婚禮", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"
   ].join("\r\n");
@@ -182,7 +182,12 @@ $("#btn-ical").addEventListener("click", () => {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
+}
+$("#btn-google-cal").href = googleCalUrl(INVITE === "online");
+$("#btn-ical").addEventListener("click", () => downloadIcs(INVITE === "online"));
+$("#btn-zoom-gcal").href = googleCalUrl(true);
+$("#btn-zoom-ical").addEventListener("click", () => downloadIcs(true));
+$("#done-zoom-note").hidden = INVITE === "online";
 
 /* ===== RSVP 行李吊牌（確認內容 → 送進 Google 表單） ===== */
 const JOIN_OPTS = {
