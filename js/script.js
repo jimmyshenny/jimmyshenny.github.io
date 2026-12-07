@@ -38,7 +38,7 @@ const isEN = () => document.documentElement.getAttribute("data-lang") === "en";
 const T = (zh, en) => (isEN() ? en : zh);
 
 /* Zoom 資訊：請在這裡填寫；留空的欄位會顯示「將於婚禮前提供」 */
-const ZOOM = { url: "", id: "", passcode: "" };
+const ZOOM = { name: "許哲鳴&楊心萱 線上婚禮", url: "", id: "", passcode: "20270227" };
 
 (function applyInvite() {
   document.body.dataset.invite = INVITE;
@@ -55,11 +55,11 @@ function fillZoom(box) {
     else p.append(val);
     box.appendChild(p);
   };
+  if (ZOOM.name) add(T("會議名稱", "Meeting"), ZOOM.name);
   if (!ZOOM.url && !ZOOM.id) {
     const p = document.createElement("p");
     p.textContent = T("Zoom 連結將於婚禮前提供給你", "We'll send you the Zoom link before the wedding.");
     box.appendChild(p);
-    return;
   }
   if (ZOOM.url) add(T("連結", "Link"), ZOOM.url.replace(/^https?:\/\//, ""), ZOOM.url);
   if (ZOOM.id) add(T("會議 ID", "Meeting ID"), ZOOM.id);
@@ -67,7 +67,7 @@ function fillZoom(box) {
 }
 document.querySelectorAll("[data-zoom]").forEach(fillZoom);
 document.addEventListener("langchange", () => document.querySelectorAll("[data-zoom]").forEach(fillZoom));
-const zoomText = () => [ZOOM.url && "Zoom: " + ZOOM.url, ZOOM.id && "ID: " + ZOOM.id, ZOOM.passcode && "Passcode: " + ZOOM.passcode].filter(Boolean).join(" ");
+const zoomText = () => [ZOOM.name && "Zoom: " + ZOOM.name, ZOOM.url && "Zoom: " + ZOOM.url, ZOOM.id && "ID: " + ZOOM.id, ZOOM.passcode && "Passcode: " + ZOOM.passcode].filter(Boolean).join(" ");
 
 function toast(msg) {
   const t = $("#toast");
