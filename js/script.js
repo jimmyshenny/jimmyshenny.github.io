@@ -187,7 +187,6 @@ $("#btn-google-cal").href = googleCalUrl(INVITE === "online");
 $("#btn-ical").addEventListener("click", () => downloadIcs(INVITE === "online"));
 $("#btn-zoom-gcal").href = googleCalUrl(true);
 $("#btn-zoom-ical").addEventListener("click", () => downloadIcs(true));
-$("#done-zoom-note").hidden = INVITE === "online";
 
 /* ===== RSVP 行李吊牌（確認內容 → 送進 Google 表單） ===== */
 const JOIN_OPTS = {
