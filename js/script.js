@@ -38,7 +38,7 @@ const isEN = () => document.documentElement.getAttribute("data-lang") === "en";
 const T = (zh, en) => (isEN() ? en : zh);
 
 /* Zoom 資訊：請在這裡填寫；留空的欄位會顯示「將於婚禮前提供」 */
-const ZOOM = { name: "許哲鳴&楊心萱 線上婚禮", url: "", id: "", passcode: "20270227" };
+const ZOOM = { name: "許哲鳴 & 楊心萱 婚禮", url: "", id: "848 2210 6736", passcode: "20270227" };
 
 (function applyInvite() {
   document.body.dataset.invite = INVITE;
