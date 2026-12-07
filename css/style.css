@@ -1194,3 +1194,4 @@ html[data-lang="en"] .fp-nav-btn b{font-family:var(--serif)}
 .zoom-box .zoom-hint{margin:.7rem 0 .4rem;font-size:.92rem;color:var(--brown);word-break:normal}
 .zoom-cal{display:flex;gap:.5rem}
 .zoom-cal .tk-btn{flex:1;min-height:46px;padding:.5rem;font-size:.92rem;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:.35rem;text-decoration:none}
+.zoom-info .zoom-name,.zoom-box .zoom-name{word-break:keep-all;font-weight:600}
