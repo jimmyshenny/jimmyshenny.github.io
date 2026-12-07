@@ -55,7 +55,7 @@ function fillZoom(box) {
     else p.append(val);
     box.appendChild(p);
   };
-  if (ZOOM.name) { const p = document.createElement("p"); p.className = "zoom-name"; p.textContent = ZOOM.name; box.appendChild(p); }
+  if (ZOOM.name && !("noname" in box.dataset)) { const p = document.createElement("p"); p.className = "zoom-name"; p.textContent = ZOOM.name; box.appendChild(p); }
   if (!ZOOM.url && !ZOOM.id) {
     const p = document.createElement("p");
     p.textContent = T("Zoom 連結將於婚禮前提供給你", "We'll send you the Zoom link before the wedding.");
