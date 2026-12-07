@@ -202,7 +202,7 @@ const JOIN_OPTS = {
     { v: "decline", en: "Regretfully Decline", zh: "無法出席" }
   ],
   online: [
-    { v: "online", en: "Join Online", zh: "欣然線上參與", note: "線上參與" },
+    { v: "online", en: "Join Online", zh: "可以線上參與", note: "線上參與" },
     { v: "decline", en: "Regretfully Decline", zh: "遺憾無法出席" }
   ]
 };
