@@ -4,16 +4,16 @@ document.documentElement.classList.add("js");
 /* ===== 可自行修改的設定 ===== */
 const GOOGLE_MAP_URL = "https://www.google.com/maps/dir/?api=1&destination=%E6%A1%83%E5%9C%92%E5%B8%82%E6%96%B0%E5%B1%8B%E5%8D%80%E7%A4%BE%E5%AD%90%E9%87%8C%E7%A4%BE%E7%A6%8F%E8%B7%AF325%E8%99%9F";          // 留空會自動用地址搜尋
 const APPLE_MAP_URL = "";           // 留空會自動用地址搜尋
-const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSevk9-oICKqWG-lS0ljfWUIlROAPz-B_nDWbd0kDayKmC3ZQA/viewform";         // RSVP 表單完整網址：https://docs.google.com/forms/d/e/.../viewform（不能用 forms.gle 短網址）
+const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdPJSufEMpOy1VDzeTMBCIjRznHg9qB8dkvZ_j6ddlE2kZiyQ/viewform";         // RSVP 表單完整網址：https://docs.google.com/forms/d/e/.../viewform（不能用 forms.gle 短網址）
 const PHOTO_UPLOAD_SCRIPT_URL = ""; // Google Apps Script 網頁應用程式網址（結尾是 /exec），填了就能在網站直接上傳
 const PHOTO_UPLOAD_FORM_URL = "https://photos.app.goo.gl/ybbu48afMHoQkgUr8";   // 照片上傳連結（Google 相簿或表單）
 // RSVP 欄位 ID（格式 "entry.123456789"），name、phone、attend 必填
-const FORM_ENTRY = { name: "entry.151767687", phone: "entry.836183749", email: "entry.1779917657", attend: "entry.1990709987", guests: "entry.868612213", diet: "", note: "entry.1737563846",
-  mode: "entry.1755009130",    // 出席方式（簡答題）
-  invite: "entry.1393620551",  // 邀請類型（簡答題）
-  ride: "entry.609793453",     // 交通協調（簡答題）
-  comp: "entry.950970841",     // 同行者（簡答題）
-  drive: "entry.587385258"     // 自行開車（選擇題：會開車／不會開車）
+const FORM_ENTRY = { name: "entry.201847496", phone: "entry.453564512", email: "entry.1222167439", attend: "entry.10763279", guests: "entry.98565222", diet: "", note: "entry.1309360783",
+  mode: "entry.1370229732",    // 出席方式（簡答題）
+  invite: "entry.1390282708",  // 邀請類型（簡答題）
+  ride: "entry.1235018707",     // 交通協調（簡答題）
+  comp: "entry.1737663782",     // 同行者（簡答題）
+  drive: "entry.532869681"     // 自行開車（選擇題：會開車／不會開車）
 };
 
 const WEDDING = {
