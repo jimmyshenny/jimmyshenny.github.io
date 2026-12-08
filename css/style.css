@@ -1195,3 +1195,6 @@ html[data-lang="en"] .fp-nav-btn b{font-family:var(--serif)}
 .zoom-cal{display:flex;gap:.5rem}
 .zoom-cal .tk-btn{flex:1;min-height:46px;padding:.5rem;font-size:.92rem;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:.35rem;text-decoration:none}
 .zoom-info .zoom-name,.zoom-box .zoom-name{word-break:keep-all;font-weight:600}
+
+/* 回覆期限（現場版；&due=off 不顯示） */
+.tag-sub .sub-due{margin-top:.6rem;font-style:normal;font-weight:600;font-size:.95em;color:var(--brown)}

@@ -209,6 +209,9 @@ const JOIN_OPTS = {
 /* 出席回覆說明：每個元素一行 */
 const FAMILY_ZH = "（受邀家人可填寫同一張）";
 const FAMILY_EN = "(Invited family members may fill out one form together.)";
+/* 回覆期限：只在現場版（ceremony / feast）顯示；網址加 &due=off 就不顯示（12/25 第二批邀請用） */
+const RSVP_DUE = ["請於 12/23（三）前回覆，方便我們安排座位。", "Please reply by Wed, Dec 23 so we can plan the seating."];
+const SHOW_DUE = INVITE !== "online" && (new URLSearchParams(location.search).get("due") || "").toLowerCase() !== "off";
 const RSVP_SUB = {
   ceremony: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["We warmly invite you to our wedding!", "Please fill out the form below.", FAMILY_EN]],
   feast: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["We warmly invite you to our wedding!", "Please fill out the form below.", FAMILY_EN]],
@@ -230,6 +233,9 @@ const RSVP_SUB = {
     T(RSVP_SUB[INVITE][0], RSVP_SUB[INVITE][1]).forEach((line) => {
       const sp = document.createElement("span"); sp.className = "sub-line"; sp.textContent = line; subBox.appendChild(sp);
     });
+    if (SHOW_DUE) {
+      const due = document.createElement("span"); due.className = "sub-line sub-due"; due.textContent = T(RSVP_DUE[0], RSVP_DUE[1]); subBox.appendChild(due);
+    }
   };
   setSub();
   const notesZh = $("#notes-zh");
