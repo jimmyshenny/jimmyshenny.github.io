@@ -235,10 +235,10 @@ const RSVP_SUB = {
     T(RSVP_SUB[INVITE][0], RSVP_SUB[INVITE][1]).forEach((line) => {
       const sp = document.createElement("span"); sp.className = "sub-line"; sp.textContent = line; subBox.appendChild(sp);
     });
-    const chg = document.createElement("span"); chg.className = "sub-line sub-change"; chg.textContent = T(RSVP_CHANGE[0], RSVP_CHANGE[1]); subBox.appendChild(chg);
     if (SHOW_DUE) {
       const due = document.createElement("span"); due.className = "sub-line sub-due"; due.textContent = T(RSVP_DUE[0], RSVP_DUE[1]); subBox.appendChild(due);
     }
+    const chg = document.createElement("span"); chg.className = "sub-line sub-change"; chg.textContent = T(RSVP_CHANGE[0], RSVP_CHANGE[1]); subBox.appendChild(chg);
   };
   setSub();
   const notesZh = $("#notes-zh");
