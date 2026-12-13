@@ -218,7 +218,7 @@ const SHOW_DUE = INVITE !== "online" && (new URLSearchParams(location.search).ge
 const RSVP_SUB = {
   ceremony: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["We warmly invite you to our wedding!", "Please fill out the form below.", FAMILY_EN]],
   feast: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["We warmly invite you to our wedding!", "Please fill out the form below.", FAMILY_EN]],
-  online: [["因為現場座位有限，我們很想誠摯地邀請你線上參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["Seating at the venue is limited, so we'd love to invite you to join our wedding online!", "Please fill out the form below.", FAMILY_EN]]
+  online: [["即使身在不同地方，也想邀請你透過 Zoom，一起來見證我們的重要時刻！", "請填寫下列表單。", FAMILY_ZH], ["Even if we're in different places, we'd love for you to join us on Zoom and witness this special moment with us!", "Please fill out the form below.", FAMILY_EN]]
 };
 
 (function initRsvp() {
