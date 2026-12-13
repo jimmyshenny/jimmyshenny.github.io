@@ -153,6 +153,7 @@ $("#btn-bq-amap").href = `https://maps.apple.com/?q=${encodeURIComponent(BQ_NAME
 
 /* ===== 加入行事曆 =====
    online=true：線上版（不放地點、附 Zoom 資訊）。RSVP 選「線上參與」後的按鈕也用這一版 */
+const calTitle = () => T(WEDDING.title, "💍 Jimmy & Shenny | Wedding Day");
 const calDesc = (online) => [
   online ? "線上婚禮（Zoom），婚禮演講 14:30" : "婚禮演講 14:30，13:30 開放入場",
   !online && INVITE === "feast" ? "家宴 17:30 入場（春耕餐廳，新竹縣竹北市莊敬北路326號）" : "",
@@ -160,7 +161,7 @@ const calDesc = (online) => [
 ].filter(Boolean).join("\n");
 const googleCalUrl = (online) =>
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-  `&text=${encodeURIComponent(WEDDING.title)}` +
+  `&text=${encodeURIComponent(calTitle())}` +
   `&dates=${WEDDING.start}/${online ? WEDDING.endOnline : WEDDING.end}&ctz=${WEDDING.tz}` +
   (online ? "" : `&location=${q}`) + `&details=${encodeURIComponent(calDesc(online))}`;
 function downloadIcs(online) {
@@ -171,10 +172,10 @@ function downloadIcs(online) {
     "DTSTAMP:20261101T000000Z",
     `DTSTART;TZID=${WEDDING.tz}:${WEDDING.start}`,
     `DTEND;TZID=${WEDDING.tz}:${online ? WEDDING.endOnline : WEDDING.end}`,
-    `SUMMARY:${WEDDING.title}`,
+    `SUMMARY:${calTitle()}`,
     ...(online ? [] : [`LOCATION:${WEDDING.address}`]),
     "DESCRIPTION:" + calDesc(online).replace(/\n/g, "\\n"),
-    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:明天是哲鳴 & 心萱的婚禮", "END:VALARM",
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + T("明天是哲鳴 & 心萱的婚禮", "Jimmy & Shenny's wedding is tomorrow"), "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"
   ].join("\r\n");
   const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
@@ -187,6 +188,7 @@ function downloadIcs(online) {
 $("#btn-google-cal").href = googleCalUrl(INVITE === "online");
 $("#btn-ical").addEventListener("click", () => downloadIcs(INVITE === "online"));
 $("#btn-zoom-gcal").href = googleCalUrl(true);
+document.addEventListener("langchange", () => { $("#btn-google-cal").href = googleCalUrl(INVITE === "online"); $("#btn-zoom-gcal").href = googleCalUrl(true); });
 $("#btn-zoom-ical").addEventListener("click", () => downloadIcs(true));
 
 /* ===== RSVP 行李吊牌（確認內容 → 送進 Google 表單） ===== */

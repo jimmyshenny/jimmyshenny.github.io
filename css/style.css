@@ -1223,3 +1223,6 @@ html[data-lang="en"] .tag-sub .box-note{font:italic 500 1.05rem/1.5 "Cormorant G
 html[data-lang="en"] .tag-sub .sub-change{font:italic 500 1rem/1.5 "Cormorant Garamond",serif}
 .tag-sub .ph{display:inline-block}
 html[data-lang="zh"] .tag-sub .box-kicker{font:500 14px/1.4 "Noto Serif TC",serif;letter-spacing:.12em;padding-left:.12em}
+/* 英文版：名字 Jimmy & Shenny 用英文字型、字距縮小 */
+html[data-lang="en"] .env3-zh{font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.1em;padding-left:.1em}
+html[data-lang="en"] .hero .hero-names{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.7rem;letter-spacing:.2em;padding-left:.2em}
