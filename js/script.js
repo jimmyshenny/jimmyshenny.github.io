@@ -21,6 +21,7 @@ const WEDDING = {
   address: "桃園市新屋區社子里社福路325號",
   start: "20270227T143000",
   end: "20270227T170000",
+  endOnline: "20270227T153000",  // 線上版行事曆：14:30–15:30
   tz: "Asia/Taipei",
   target: new Date("2027-02-27T14:30:00+08:00")
 };
@@ -160,7 +161,7 @@ const calDesc = (online) => [
 const googleCalUrl = (online) =>
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
   `&text=${encodeURIComponent(WEDDING.title)}` +
-  `&dates=${WEDDING.start}/${WEDDING.end}&ctz=${WEDDING.tz}` +
+  `&dates=${WEDDING.start}/${online ? WEDDING.endOnline : WEDDING.end}&ctz=${WEDDING.tz}` +
   (online ? "" : `&location=${q}`) + `&details=${encodeURIComponent(calDesc(online))}`;
 function downloadIcs(online) {
   const ics = [
@@ -169,7 +170,7 @@ function downloadIcs(online) {
     "UID:wedding-20270227@jimmy-shenny",
     "DTSTAMP:20261101T000000Z",
     `DTSTART;TZID=${WEDDING.tz}:${WEDDING.start}`,
-    `DTEND;TZID=${WEDDING.tz}:${WEDDING.end}`,
+    `DTEND;TZID=${WEDDING.tz}:${online ? WEDDING.endOnline : WEDDING.end}`,
     `SUMMARY:${WEDDING.title}`,
     ...(online ? [] : [`LOCATION:${WEDDING.address}`]),
     "DESCRIPTION:" + calDesc(online).replace(/\n/g, "\\n"),
