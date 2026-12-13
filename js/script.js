@@ -211,7 +211,7 @@ const FAMILY_ZH = "（受邀家人可填寫同一張）";
 const FAMILY_EN = "(Invited family members may fill out one form together.)";
 /* 回覆期限：只在現場版（ceremony / feast）顯示；網址加 &due=off 就不顯示（12/25 第二批邀請用） */
 /* 修改回覆說明：所有版本都顯示 */
-const RSVP_CHANGE = ["需要修改回覆時，請用同一個名字再填一次，我們會以最新一次為準。", "Need to change your reply? Just fill out the form again with the same name. We'll use your latest reply."];
+const RSVP_CHANGE = ["需要修改回覆時，請用同一個名字再填一次。", "Need to change your reply? Just fill out the form again with the same name."];
 const RSVP_DUE = ["請於 12/23（三）前回覆，方便我們安排座位。", "Please reply by Wed, Dec 23 so we can plan the seating."];
 const SHOW_DUE = INVITE !== "online" && (new URLSearchParams(location.search).get("due") || "").toLowerCase() !== "off";
 const RSVP_SUB = {
