@@ -359,7 +359,8 @@ const RSVP_SUB = {
     const rows = [[T("姓名", "NAME"), v.name], [T("是否出席", "RSVP"), T(o.zh, o.en)]];
     if (v.join === "both" || v.join === "onsite") rows.push([T("出席人數", "GUESTS"), String(v.count)]);
     if (v.comp) rows.push([T("同行者", "COMPANIONS"), v.comp]);
-    if (v.drive) rows.push([T("自行開車", "DRIVING"), T(v.drive, v.drive === "會開車" ? "Yes, I'll drive" : "No")]);
+    const DRIVE_LBL = { "會開車": ["我會開車（我是駕駛）", "Yes, I'm driving"], "搭家人朋友的車": ["搭家人／朋友的車", "Riding with family or a friend"], "不會開車": ["不開車（搭大眾運輸或計程車）", "No car (public transit or taxi)"] };
+    if (v.drive) rows.push([T("交通方式", "GETTING THERE"), T(...(DRIVE_LBL[v.drive] || [v.drive, v.drive]))]);
     if (v.ride) rows.push([T("交通協調", "TRANSPORT"), T(v.ride, RIDE_EN[v.ride] || v.ride)]);
     if (v.contact) rows.push([T("聯絡方式", "CONTACT"), v.contact]);
     if (v.note) rows.push([T("想和我們說的話", "NOTES"), v.note]);
@@ -405,7 +406,11 @@ const RSVP_SUB = {
       else parts.push("出席方式：" + v.label);
     }
     if (v.drive) {
-      if (FORM_ENTRY.drive) body.append(FORM_ENTRY.drive, v.drive);
+      /* Google 表單的選擇題只有「會開車／不會開車」：搭家人朋友的車也送「不會開車」（不算車位），細節寫在備註 */
+      if (FORM_ENTRY.drive) {
+        body.append(FORM_ENTRY.drive, v.drive === "會開車" ? "會開車" : "不會開車");
+        if (v.drive === "搭家人朋友的車") parts.push("交通：搭家人／朋友的車");
+      }
       else parts.push("自行開車：" + v.drive);
     }
     if (v.ride) {

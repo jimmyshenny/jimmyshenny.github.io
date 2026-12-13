@@ -1201,3 +1201,5 @@ html[data-lang="en"] .fp-nav-btn b{font-family:var(--serif)}
 .tag-sub .sub-change{margin-top:.6rem;font-size:.9em;opacity:.85}
 .done-zh:has(+ .done-change){margin-bottom:.6rem}
 .done-change{margin:0 0 1.5rem;font-size:.85rem;line-height:1.6;color:var(--brown);opacity:.85;text-wrap:balance}
+#drive-chips{flex-direction:column}
+#drive-chips .chip{width:100%}

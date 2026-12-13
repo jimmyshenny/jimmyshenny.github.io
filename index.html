@@ -47,7 +47,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-<link rel="stylesheet" href="css/style.css?v=121">
+<link rel="stylesheet" href="css/style.css?v=122">
 </head>
 <body class="locked">
 
@@ -227,8 +227,9 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
             <fieldset class="fld" id="drive-fld" hidden>
               <legend class="lbl"><span class="k l-en">DRIVING</span><span class="l-zh">是否會自行開車前往</span><span class="l-en">Will you be driving to the venue?</span></legend>
               <div class="chips" id="drive-chips">
-                <label class="chip"><input type="radio" name="drive" value="會開車"><span><span class="l-zh">會開車</span><span class="l-en">Yes, I'll drive</span></span></label>
-                <label class="chip"><input type="radio" name="drive" value="不會開車"><span><span class="l-zh">不會開車</span><span class="l-en">No</span></span></label>
+                <label class="chip"><input type="radio" name="drive" value="會開車"><span><span class="l-zh">我會開車（我是駕駛）</span><span class="l-en">Yes, I'm driving</span></span></label>
+                <label class="chip"><input type="radio" name="drive" value="搭家人朋友的車"><span><span class="l-zh">搭家人／朋友的車</span><span class="l-en">Riding with family or a friend</span></span></label>
+                <label class="chip"><input type="radio" name="drive" value="不會開車"><span><span class="l-zh">不開車（搭大眾運輸或計程車）</span><span class="l-en">No car (public transit or taxi)</span></span></label>
               </div>
               <p class="err" data-for="drive"></p>
             </fieldset>
@@ -417,7 +418,7 @@ var l=document.createElement("link");l.rel="apple-touch-icon";l.href="assets/ico
   apply();
 })();
 </script>
-<script src="js/script.js?v=73"></script>
+<script src="js/script.js?v=74"></script>
 
 <script>
 /* 車票下方「前往填寫出席回覆」：平滑捲回 RSVP 區塊 */
