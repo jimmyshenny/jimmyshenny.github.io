@@ -1198,3 +1198,4 @@ html[data-lang="en"] .fp-nav-btn b{font-family:var(--serif)}
 
 /* 回覆期限（現場版；&due=off 不顯示） */
 .tag-sub .sub-due{margin-top:.6rem;font-style:normal;font-weight:600;font-size:.95em;color:var(--brown)}
+.tag-sub .sub-change{margin-top:.6rem;font-size:.9em;opacity:.85}
