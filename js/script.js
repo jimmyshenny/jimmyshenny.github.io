@@ -207,18 +207,17 @@ const JOIN_OPTS = {
     { v: "decline", en: "Regretfully Decline", zh: "遺憾無法出席" }
   ]
 };
-/* 出席回覆說明：每個元素一行 */
-const FAMILY_ZH = "（受邀家人可填寫同一張）";
-const FAMILY_EN = "(Invited family members may fill out one form together.)";
-/* 回覆期限：只在現場版（ceremony / feast）顯示；網址加 &due=off 就不顯示（12/25 第二批邀請用） */
+/* 出席回覆說明：上方兩行說明 → 期限框（期限＋家人可同填）→ 修改回覆說明 */
+const FAMILY = ["受邀家人可填寫同一張表單", "Invited family members may fill out one form together."];
 /* 修改回覆說明：所有版本都顯示 */
 const RSVP_CHANGE = ["需要修改回覆時，請用同一個名字再填一次。", "Need to change your reply? Just fill out the form again with the same name."];
-const RSVP_DUE = ["請於 12/23（三）前回覆，方便我們安排座位。", "Please reply by Wed, Dec 23 so we can plan the seating."];
+/* 回覆期限：只在現場版（ceremony / feast）顯示；網址加 &due=off 就不顯示（12/25 第二批邀請用） */
+const RSVP_DUE = ["12.23（三）", "Wed, Dec 23"];
 const SHOW_DUE = INVITE !== "online" && (new URLSearchParams(location.search).get("due") || "").toLowerCase() !== "off";
 const RSVP_SUB = {
-  ceremony: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["We warmly invite you to our wedding!", "Please fill out the form below.", FAMILY_EN]],
-  feast: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。", FAMILY_ZH], ["We warmly invite you to our wedding!", "Please fill out the form below.", FAMILY_EN]],
-  online: [["即使身在不同地方，也想邀請你透過 Zoom，一起來見證我們的重要時刻！", "請填寫下列表單。", FAMILY_ZH], ["Even if we're in different places, we'd love for you to join us on Zoom and witness this special moment with us!", "Please fill out the form below.", FAMILY_EN]]
+  ceremony: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。"], ["We warmly invite you to our wedding!", "Please fill out the form below."]],
+  feast: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。"], ["We warmly invite you to our wedding!", "Please fill out the form below."]],
+  online: [["即使身在不同地方，也想邀請你透過 Zoom，一起來見證我們的重要時刻！", "請填寫下列表單。"], ["Even if we're in different places, we'd love for you to join us on Zoom and witness this special moment with us!", "Please fill out the form below."]]
 };
 
 (function initRsvp() {
@@ -233,13 +232,25 @@ const RSVP_SUB = {
   const subBox = $("#rsvp-sub");
   const setSub = () => {
     subBox.textContent = "";
-    T(RSVP_SUB[INVITE][0], RSVP_SUB[INVITE][1]).forEach((line) => {
-      const sp = document.createElement("span"); sp.className = "sub-line"; sp.textContent = line; subBox.appendChild(sp);
-    });
+    /* 中文在逗號後才換行：每一小句包成 inline-block，手機上不會從句子中間斷開 */
+    const el = (tag, cls, text) => {
+      const e = document.createElement(tag); e.className = cls;
+      if (text != null) text.split(/(?<=，)/).forEach((ph) => { const sp = document.createElement("span"); sp.className = "ph"; sp.textContent = ph; e.appendChild(sp); });
+      return e;
+    };
+    subBox.appendChild(el("div", "sub-rule"));
+    const intro = el("div", "sub-intro");
+    T(RSVP_SUB[INVITE][0], RSVP_SUB[INVITE][1]).forEach((line) => intro.appendChild(el("p", "sub-line", line)));
+    subBox.appendChild(intro);
+    const box = el("div", "sub-box");
     if (SHOW_DUE) {
-      const due = document.createElement("span"); due.className = "sub-line sub-due"; due.textContent = T(RSVP_DUE[0], RSVP_DUE[1]); subBox.appendChild(due);
+      box.appendChild(el("p", "box-kicker", "KINDLY REPLY BY"));
+      box.appendChild(el("p", "box-date", T(RSVP_DUE[0], RSVP_DUE[1])));
     }
-    const chg = document.createElement("span"); chg.className = "sub-line sub-change"; chg.textContent = T(RSVP_CHANGE[0], RSVP_CHANGE[1]); subBox.appendChild(chg);
+    box.appendChild(el("p", "box-note", T(FAMILY[0], FAMILY[1])));
+    subBox.appendChild(box);
+    subBox.appendChild(el("p", "sub-change", T(RSVP_CHANGE[0], RSVP_CHANGE[1])));
+    subBox.appendChild(el("div", "sub-rule"));
   };
   setSub();
   const notesZh = $("#notes-zh");
