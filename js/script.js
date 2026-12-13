@@ -38,7 +38,7 @@ const isEN = () => document.documentElement.getAttribute("data-lang") === "en";
 const T = (zh, en) => (isEN() ? en : zh);
 
 /* Zoom 資訊：請在這裡填寫；留空的欄位會顯示「將於婚禮前提供」 */
-const ZOOM = { name: "許哲鳴 & 楊心萱 婚禮", url: "", id: "848 2210 6736", passcode: "20270227" };
+const ZOOM = { name: "許哲鳴 & 楊心萱 婚禮", nameEn: "Jimmy & Shenny Wedding", url: "", id: "848 2210 6736", passcode: "20270227" };
 
 (function applyInvite() {
   document.body.dataset.invite = INVITE;
@@ -55,7 +55,7 @@ function fillZoom(box) {
     else p.append(val);
     box.appendChild(p);
   };
-  if (ZOOM.name && !("noname" in box.dataset)) { const p = document.createElement("p"); p.className = "zoom-name"; p.textContent = ZOOM.name; box.appendChild(p); }
+  if (ZOOM.name && !("noname" in box.dataset)) { const p = document.createElement("p"); p.className = "zoom-name"; p.textContent = T(ZOOM.name, ZOOM.nameEn || ZOOM.name); box.appendChild(p); }
   if (!ZOOM.url && !ZOOM.id) {
     const p = document.createElement("p");
     p.textContent = T("Zoom 連結將於婚禮前提供給你", "We'll send you the Zoom link before the wedding.");
@@ -67,7 +67,7 @@ function fillZoom(box) {
 }
 document.querySelectorAll("[data-zoom]").forEach(fillZoom);
 document.addEventListener("langchange", () => document.querySelectorAll("[data-zoom]").forEach(fillZoom));
-const zoomText = () => [ZOOM.name && "Zoom 會議：" + ZOOM.name, ZOOM.url && "連結 Link: " + ZOOM.url, ZOOM.id && "會議 ID Meeting ID: " + ZOOM.id, ZOOM.passcode && "密碼 Passcode: " + ZOOM.passcode].filter(Boolean).join("\n");
+const zoomText = () => [ZOOM.name && "Zoom 會議 Meeting：" + ZOOM.name + (ZOOM.nameEn ? " / " + ZOOM.nameEn : ""), ZOOM.url && "連結 Link: " + ZOOM.url, ZOOM.id && "會議 ID Meeting ID: " + ZOOM.id, ZOOM.passcode && "密碼 Passcode: " + ZOOM.passcode].filter(Boolean).join("\n");
 
 function toast(msg) {
   const t = $("#toast");
@@ -154,7 +154,7 @@ $("#btn-bq-amap").href = `https://maps.apple.com/?q=${encodeURIComponent(BQ_NAME
    online=true：線上版（不放地點、附 Zoom 資訊）。RSVP 選「線上參與」後的按鈕也用這一版 */
 const calDesc = (online) => [
   online ? "線上婚禮（Zoom），婚禮演講 14:30" : "婚禮演講 14:30，13:30 開放入場",
-  !online && INVITE === "feast" ? "婚宴 17:30 入場（春耕餐廳，新竹縣竹北市莊敬北路326號）" : "",
+  !online && INVITE === "feast" ? "家宴 17:30 入場（春耕餐廳，新竹縣竹北市莊敬北路326號）" : "",
   online ? zoomText() : ""
 ].filter(Boolean).join("\n");
 const googleCalUrl = (online) =>
@@ -199,7 +199,7 @@ const JOIN_OPTS = {
     { v: "both", en: "Wedding & Reception", zh: "可以出席婚禮&家宴", note: "出席婚禮＋家宴" },
     { v: "onsite", en: "Wedding Only", zh: "可以出席婚禮", note: "只出席婚禮" },
     { v: "online", en: "Join Online", zh: "參與線上婚禮", note: "線上參與" },
-    { v: "decline", en: "Regretfully Decline", zh: "無法出席" }
+    { v: "decline", en: "Regretfully Decline", zh: "遺憾無法出席" }
   ],
   online: [
     { v: "online", en: "Join Online", zh: "可以線上參與", note: "線上參與" },
