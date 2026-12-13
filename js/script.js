@@ -244,7 +244,7 @@ const RSVP_SUB = {
     subBox.appendChild(intro);
     const box = el("div", "sub-box");
     if (SHOW_DUE) {
-      box.appendChild(el("p", "box-kicker", "KINDLY REPLY BY"));
+      box.appendChild(el("p", "box-kicker", T("請於以下期限前回覆", "KINDLY REPLY BY")));
       box.appendChild(el("p", "box-date", T(RSVP_DUE[0], RSVP_DUE[1])));
     }
     box.appendChild(el("p", "box-note", T(FAMILY[0], FAMILY[1])));

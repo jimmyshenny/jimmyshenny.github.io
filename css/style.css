@@ -1222,3 +1222,4 @@ html[data-lang="en"] .tag-sub .box-note{font:italic 500 1.05rem/1.5 "Cormorant G
 .tag-sub .sub-change{margin:1.1rem 0 1.3rem;font:400 14.5px/1.7 "Noto Serif TC",serif;color:var(--brown);opacity:.9;text-wrap:balance}
 html[data-lang="en"] .tag-sub .sub-change{font:italic 500 1rem/1.5 "Cormorant Garamond",serif}
 .tag-sub .ph{display:inline-block}
+html[data-lang="zh"] .tag-sub .box-kicker{font:500 14px/1.4 "Noto Serif TC",serif;letter-spacing:.12em;padding-left:.12em}
