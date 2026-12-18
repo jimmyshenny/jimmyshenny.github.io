@@ -373,7 +373,7 @@ const RSVP_SUB = {
     const rows = [[T("姓名", "NAME"), v.name], [T("是否出席", "RSVP"), T(o.zh, o.en)]];
     if (v.join === "both" || v.join === "onsite") rows.push([T("出席人數", "GUESTS"), String(v.count)]);
     if (v.comp) rows.push([T("同行者", "COMPANIONS"), v.comp]);
-    const DRIVE_LBL = { "會開車": ["我會開車（我是駕駛）", "Yes, I'm driving"], "搭家人朋友的車": ["搭家人／朋友的車", "Riding with family or a friend"], "不會開車": ["不開車（搭大眾運輸或計程車）", "No car (public transit or taxi)"] };
+    const DRIVE_LBL = { "會開車": ["我會開車（我是駕駛）", "Yes, I'm driving"], "搭家人朋友的車": ["搭家人／朋友的車", "Riding with family or a friend"], "不會開車": ["不開車（搭大眾運輸、計程車或騎機車）", "No car (public transit, taxi or scooter)"] };
     if (v.drive) rows.push([T("交通方式", "GETTING THERE"), T(...(DRIVE_LBL[v.drive] || [v.drive, v.drive]))]);
     if (v.ride) rows.push([T("交通協調", "TRANSPORT"), T(v.ride, RIDE_EN[v.ride] || v.ride)]);
     if (v.contact) rows.push([T("聯絡方式", "CONTACT"), v.contact]);
