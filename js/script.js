@@ -209,13 +209,10 @@ const JOIN_OPTS = {
     { v: "decline", en: "Regretfully Decline", zh: "遺憾無法出席" }
   ]
 };
-/* 出席回覆說明：上方兩行說明 → 期限框（期限＋家人可同填）→ 修改回覆說明 */
+/* 出席回覆說明：上方兩行說明 → 說明框（家人可同填）→ 修改回覆說明 */
 const FAMILY = ["受邀家人可填寫同一張表單", "Invited family members may fill out one form together."];
 /* 修改回覆說明：所有版本都顯示 */
 const RSVP_CHANGE = ["需要修改回覆時，請用同一個名字再填一次。", "Need to change your reply? Just fill out the form again with the same name."];
-/* 回覆期限：只在現場版（ceremony / feast）顯示；網址加 &due=off 就不顯示（12/25 第二批邀請用） */
-const RSVP_DUE = ["12.23（三）", "Wed, Dec 23"];
-const SHOW_DUE = INVITE !== "online" && (new URLSearchParams(location.search).get("due") || "").toLowerCase() !== "off";
 const RSVP_SUB = {
   ceremony: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。"], ["We warmly invite you to our wedding!", "Please fill out the form below."]],
   feast: [["誠摯地邀請你來參加我們的婚禮！", "請填寫下列表單。"], ["We warmly invite you to our wedding!", "Please fill out the form below."]],
@@ -245,10 +242,6 @@ const RSVP_SUB = {
     T(RSVP_SUB[INVITE][0], RSVP_SUB[INVITE][1]).forEach((line) => intro.appendChild(el("p", "sub-line", line)));
     subBox.appendChild(intro);
     const box = el("div", "sub-box");
-    if (SHOW_DUE) {
-      box.appendChild(el("p", "box-kicker", T("請於以下期限前回覆", "KINDLY REPLY BY")));
-      box.appendChild(el("p", "box-date", T(RSVP_DUE[0], RSVP_DUE[1])));
-    }
     box.appendChild(el("p", "box-note", T(FAMILY[0], FAMILY[1])));
     subBox.appendChild(box);
     subBox.appendChild(el("p", "sub-change", T(RSVP_CHANGE[0], RSVP_CHANGE[1])));
