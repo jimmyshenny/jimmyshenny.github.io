@@ -296,7 +296,6 @@ const RSVP_SUB = {
     if (e.target.name === "drive") { st.drive = e.target.value; markOn("drive"); setErr("drive", ""); }
     if (e.target.name === "ride") { st.ride = e.target.value; markOn("ride"); setErr("ride", ""); }
   });
-  refresh(); /* 一開始就依語言設定標籤，英文版不會先出現中文 */
   $("#rsvp-name").addEventListener("input", () => setErr("name", ""));
 
   const setCount = (n) => {
