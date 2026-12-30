@@ -53,6 +53,18 @@
 #rsvp .done-change{font-size:16px}
 #rsvp .review-title{margin-top:.7rem}
 #pv{margin:0 0 1.2rem;text-align:center}
+/* 家宴資訊、時間軸：米色底，配色和喜帖的婚禮資訊相同 */
+#banquet .banquet-lead{color:var(--brown)}
+#banquet .map-toggle{background:var(--olive-dark);color:#f3ecd9}
+#banquet .info-list .map-toggle i{color:#e6c98f}
+#banquet .bq-tl b{color:var(--brown)}
+#banquet .bq-tl p{color:var(--olive-dark);font-weight:600}
+#banquet .bq-tl-drive p,#banquet .bq-tl-drive i{color:var(--brown);font-weight:400}
+#banquet .bq-tl li::after{border-left-color:rgba(107,107,45,.4)}
+#banquet .bq-tl li:not(.bq-tl-drive)::before{background:var(--olive);box-shadow:0 0 0 3px rgba(107,107,45,.18)}
+/* 拍立得與行事曆按鈕 */
+.dn-photo{padding-top:3.4rem;padding-bottom:3.6rem}
+.dn-photo .cal-tags{margin-top:2.4rem}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -103,8 +115,8 @@
 </section>
 
 <!-- 家宴資訊 -->
-<section class="section olive info-sec banquet" id="banquet">
-  <h2 class="title title-zh light">家宴資訊</h2>
+<section class="section info-sec banquet" id="banquet">
+  <h2 class="title title-zh">家宴資訊</h2>
     <p class="banquet-lead">誠摯邀請您於婚禮後與我們一同享用家宴，<br>感謝您一路以來的幫忙與照顧。</p>
   <div class="info-wrap">
     <ul class="info-list">
