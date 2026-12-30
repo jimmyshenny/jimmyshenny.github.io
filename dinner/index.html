@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>哲鳴 & 心萱｜晚宴邀請函</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="婚禮結束後，想邀請你們留下來一起吃晚餐">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="哲鳴 &amp; 心萱">
+<meta property="og:title" content="哲鳴 &amp; 心萱｜晚宴邀請函">
+<meta property="og:description" content="婚禮結束後，想邀請你們留下來一起吃晚餐">
+<meta property="og:url" content="https://jimmyshenny.github.io/dinner/">
+<meta property="og:image" content="https://jimmyshenny.github.io/dinner/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="夕陽下的哲鳴與心萱">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6B6B2D">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Bodoni+Moda:wght@400;500&family=Noto+Serif+TC:wght@300;400;600&family=LXGW+WenKai+TC:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../css/style.css?v=127">
+<style>
+/* 晚餐邀請頁專用：其餘外觀全部沿用喜帖的 style.css */
+#open-btn.seal3{background-image:url("../assets/envelope/seal-dinner.png?v=2")!important}
+/* 手機直向：02 27 氣球照完整入鏡，上方接深磚色放標題；寬螢幕沿用喜帖封面照 */
+@media (max-aspect-ratio:3/5){
+  .hero .hero-bg{background:#3f2417 url("../assets/images/photo44.jpg") right 0 bottom 46px/112% auto no-repeat;filter:none}
+  .hero .hero-bg::after{background:linear-gradient(#3f2417 max(0px,calc(100% - 46px - 168vw)),rgba(63,36,23,.5) calc(100% - 46px - 142vw),rgba(63,36,23,.06) calc(100% - 46px - 105vw),rgba(63,36,23,.04) 62%,rgba(45,25,12,.5))}
+}
+/* 較矮的畫面（LINE 內建瀏覽器、小手機）：維持三行，字和間距依畫面高度縮小，照片也縮小，標題不蓋到氣球 */
+@media (min-aspect-ratio:513/1000) and (max-aspect-ratio:3/5){
+  .hero .hero-bg{background-size:100% auto}
+  .hero .hero-bg::after{background:linear-gradient(#3f2417 max(0px,calc(100% - 46px - 150vw)),rgba(63,36,23,.5) calc(100% - 46px - 126vw),rgba(63,36,23,.06) calc(100% - 46px - 96vw),rgba(63,36,23,.04) 66%,rgba(45,25,12,.5))}
+  .hero .hero-top{top:calc(4.5% + env(safe-area-inset-top))}
+  .hero .hero-title{font-size:min(15vw,7.6svh);line-height:1.15}
+  .hero .hero-title small{margin:1svh auto}
+}
+/* 封面底部和家宴資訊都是綠底，用同款虛線分開 */
+#banquet{border-top:1px dashed rgba(246,226,173,.5)}
+.dn-photo .cal-tags{margin-top:2.4rem}
+.dn-photo{padding-top:3.4rem;padding-bottom:3.6rem}
+.scrap .pol img.dusk{object-position:50% 74%}
+.dn-seat{display:block;margin:.55rem 0 0;font:600 1.3rem/1.4 "Noto Serif TC",serif;letter-spacing:.14em;color:var(--olive-dark)}
+.ticket .tk-count.dn-when{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ticket .tk-count.dn-when>div:nth-child(n){border-top:0}
+.dn-when small{display:block;font:600 16px/1.4 "Noto Serif TC",serif;letter-spacing:.08em;color:var(--brown)}
+.dn-when b{margin-top:.2rem;font-size:clamp(1.9rem,8.4vw,2.6rem)}
+.ticket .tk-route{padding:0 .55rem}
+#rsvp-sub{margin:1.1rem 0 1.7rem;font:400 17px/1.9 "Noto Serif TC",serif;letter-spacing:.04em}
+#rsvp-sub p{margin:0}
+#rsvp .done-change{font-size:16px}
+#rsvp .review-title{margin-top:.7rem}
+#pv{margin:0 0 1.2rem;text-align:center}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="locked">
+
+<!-- 信封開啟動畫 -->
+<div id="envelope-screen" aria-label="晚宴邀請函信封">
+  <div class="env2 env3" id="envelope">
+    <div class="env3-stage">
+      <div class="env3-inside" aria-hidden="true"></div>
+      <svg class="env3-crease" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,98.6 50,49 100,98.6"/></svg>
+      <svg class="env3-crease env3-crease-hi" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,98.6 50,49 100,98.6"/></svg>
+      <div class="env3-flapwrap" aria-hidden="true"><div class="env3-flap"></div></div>
+      <button id="open-btn" class="seal3" type="button" aria-label="點擊開啟邀請函"></button>
+      <div class="env3-text">
+        <p class="env3-zh">哲鳴 &amp; 心萱</p>
+        <p class="env3-en"><span class="env3-line"></span><span class="env3-zhsub">晚宴邀請函</span><span class="env3-line"></span></p>
+      </div>
+    </div>
+    <p class="env2-hint">點擊開啟邀請函</p>
+  </div>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById("open-btn");
+  btn.addEventListener("click", function () {
+    if (window.__opened) return;
+    window.__opened = true; btn.disabled = true;
+    document.getElementById("envelope").classList.add("open");
+    setTimeout(function () {
+      document.getElementById("envelope-screen").classList.add("done");
+      document.body.classList.remove("locked");
+      window.scrollTo(0, 0);
+    }, 1700);
+  });
+  document.querySelectorAll(".env2-hint, .env3-zh, .env3-en").forEach(function (el) { el.addEventListener("click", function () { btn.click(); }); });
+})();
+</script>
+
+<main id="site">
+
+<!-- 封面 -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-top"><h2 class="hero-title">JOIN<small>US FOR</small>DINNER</h2></div>
+  <div class="hero-bottom"><p class="hero-date"><span>2027 . 02 . 27</span></p><p class="hero-names">哲鳴 &amp; 心萱</p></div>
+  <a class="hero-band" href="#banquet" aria-label="往下看家宴資訊">請往下滑<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+</section>
+
+<!-- 家宴資訊 -->
+<section class="section olive info-sec banquet" id="banquet">
+  <h2 class="title title-zh light">家宴資訊</h2>
+    <p class="banquet-lead">誠摯邀請您於婚禮後與我們一同享用家宴，<br>感謝您一路以來的幫忙與照顧。</p>
+  <div class="info-wrap">
+    <ul class="info-list">
+      <li><i class="fa-regular fa-calendar-days"></i><div><h3>日期</h3><p>2027年2月27日</p></div></li>
+      <li><i class="fa-regular fa-clock"></i><div><h3>時間</h3><p>17:30 入場</p></div></li>
+      <li><i class="fa-solid fa-utensils"></i><div><h3>地點</h3><p>春耕餐廳</p><p class="addr">新竹縣竹北市莊敬北路326號</p><button class="map-toggle" id="banquet-toggle" type="button" aria-expanded="false" aria-controls="banquet-panel"><i class="fa-solid fa-map-location-dot"></i><span class="mt-closed">地圖與交通</span><span class="mt-opened">收合</span><i class="fa-solid fa-chevron-down mt-arrow"></i></button></div>
+        <div class="find-panel" id="banquet-panel"><div class="find-inner"><div class="fp-card">
+          <i class="fp-edge" aria-hidden="true"></i>
+          <div class="fp-head"><p class="fp-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i>ROUTE GUIDE</p><div class="fp-stamp" aria-hidden="true"><i class="fa-solid fa-heart"></i><small>2027</small></div></div>
+          <div class="fp-nav">
+            <a class="fp-nav-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%98%A5%E8%80%95%E9%A4%90%E5%BB%B3%20%E6%96%B0%E7%AB%B9%E7%B8%A3%E7%AB%B9%E5%8C%97%E5%B8%82%E8%8E%8A%E6%95%AC%E5%8C%97%E8%B7%AF326%E8%99%9F" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span><small class="fp-tw">GOOGLE MAPS</small><b>開始導航</b></span></a>
+            <a class="fp-nav-btn" href="https://maps.apple.com/?q=%E6%98%A5%E8%80%95%E9%A4%90%E5%BB%B3%20%E6%96%B0%E7%AB%B9%E7%B8%A3%E7%AB%B9%E5%8C%97%E5%B8%82%E8%8E%8A%E6%95%AC%E5%8C%97%E8%B7%AF326%E8%99%9F" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i><span><small class="fp-tw">APPLE MAPS</small><b>開始導航</b></span></a>
+          </div>
+          <div class="fp-sec">
+            <h4><i class="fa-solid fa-square-parking" aria-hidden="true"></i><small class="fp-tw">PARKING</small>停車資訊</h4>
+            <p>春耕專屬停車場在餐廳對面。</p>
+            <ol class="fp-steps">
+              <li>入場停車</li>
+              <li>用餐後至櫃台領取停車代幣</li>
+              <li>離場時投入停車代幣</li>
+            </ol>
+            <img class="fp-img" src="../assets/images/parking.jpg" alt="停車場位置圖 Parking map" loading="lazy" onerror="this.remove()">
+          </div>
+        </div></div></div></li>
+    </ul>
+    <div class="bq-tl">
+      <ol>
+        <li><b>13:30</b><p>新屋婚禮會場開放入場</p></li>
+        <li><b>14:30</b><p>婚禮演講</p></li>
+        <li class="bq-tl-drive"><p><i class="fa-solid fa-car-side" aria-hidden="true"></i>車程約 35 分鐘至 1 小時</p></li>
+        <li><b>17:30</b><p>春耕餐廳家宴入場</p></li>
+      </ol>
+    </div>
+  </div>
+
+</section>
+
+<!-- 回覆 -->
+<section class="section olive" id="rsvp">
+  <div class="tag-stage" id="tag-stage">
+    <i class="tag-string" aria-hidden="true"></i>
+    <div class="tag">
+      <i class="tag-hole" aria-hidden="true"></i>
+      <div class="tag-body">
+        <p class="tag-kicker">RSVP</p>
+        <h2 class="tag-title"><span class="l-zh">晚宴回覆</span></h2>
+        <div class="tag-sub" id="rsvp-sub">
+          <p>可以留下來一起吃晚餐嗎？</p>
+          <p>家人可以填在同一張表單</p>
+          <p>感謝您的填寫</p>
+        </div>
+
+        <form id="rsvp-form" novalidate>
+          <div class="fld">
+            <label class="lbl" for="rsvp-name"><span class="k"></span><span class="l-zh">姓名</span></label>
+            <input id="rsvp-name" type="text" autocomplete="name" maxlength="40">
+            <p class="err" id="e-name" role="alert"></p>
+          </div>
+          <fieldset class="fld">
+            <legend class="lbl"><span class="k"></span><span class="l-zh">是否一起吃晚餐</span></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="join" value="yes"><span>可以，晚餐見！</span></label>
+              <label class="opt opt-decline"><input type="radio" name="join" value="no"><span>這次沒辦法，我們婚禮見</span></label>
+            </div>
+            <p class="err" id="e-join" role="alert"></p>
+          </fieldset>
+          <div id="more" hidden>
+            <div class="fld" role="group" aria-labelledby="q-count">
+              <p class="lbl" id="q-count"><span class="k"></span><span class="l-zh">幾位一起吃晚餐</span></p>
+              <div class="stepper">
+                <button type="button" id="g-minus" aria-label="減少人數">−</button>
+                <output id="g-count" aria-live="polite">1</output>
+                <button type="button" id="g-plus" aria-label="增加人數">+</button>
+              </div>
+            </div>
+            <div class="fld" id="comp-fld" hidden>
+              <label class="lbl" for="rsvp-comp"><span class="k"></span><span class="l-zh">同行者姓名</span></label>
+              <input id="rsvp-comp" type="text" maxlength="80" placeholder="填寫所有同行者的姓名">
+            </div>
+            <fieldset class="fld">
+              <legend class="lbl"><span class="k"></span><span class="l-zh">是否需要幫忙安排新屋（婚禮）－竹北（家宴）的交通</span></legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="go" value="需要"><span>需要</span></label>
+                <label class="chip"><input type="radio" name="go" value="不需要"><span>不需要</span></label>
+              </div>
+              <p class="err" id="e-go" role="alert"></p>
+            </fieldset>
+          </div>
+          <div class="fld" id="note-fld" hidden>
+            <label class="lbl" for="rsvp-note"><span class="k"></span><span class="l-zh" id="note-lbl">想和我們說的話</span></label>
+            <textarea id="rsvp-note" rows="3" maxlength="300"></textarea>
+          </div>
+          <button class="tk-btn" type="submit">確認內容</button>
+        </form>
+
+        <div id="rsvp-review" hidden>
+          <p class="review-title"><span class="l-zh">送出前請確認</span></p>
+          <dl class="review" id="review-list"></dl>
+          <p class="err" id="send-err" role="alert"></p>
+          <div class="btn-pair">
+            <button class="tk-btn ghost" type="button" id="btn-edit">返回修改</button>
+            <button class="tk-btn" type="button" id="btn-send">確認送出</button>
+          </div>
+        </div>
+
+        <div id="rsvp-done" hidden>
+          <div class="stamp"><span id="done-stamp">SEAT RESERVED</span><small>2027.02.27</small></div>
+          <p class="done-zh" id="done-zh"></p>
+          <p class="done-change">之後若需要修改回覆，請用同一個名字再填一次，我們會以最新一次為準。</p>
+          <p class="err" id="pv" hidden>這是預覽版，剛剛的內容沒有真的送出</p>
+          <button class="tk-btn ghost" type="button" id="btn-again">重新填寫表單</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 拍立得 -->
+<section class="section info-sec dn-photo" id="photo">
+    <figure class="scrap">
+      <div class="pol">
+        <img class="dusk" src="../assets/images/photo29.jpg" alt="夕陽下面對面牽手的哲鳴與心萱">
+        <p class="pol-cap hand">跟歡樂的人一起歡樂</p>
+      </div>
+      <i class="washi-tape" aria-hidden="true"></i>
+    </figure>
+  <!-- 加入行事曆：和喜帖同款按鈕，內容只有晚宴（結束時間先抓 20:30） -->
+  <div class="cal-tags">
+    <a class="cal-tag" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%F0%9F%92%8D%20%E5%93%B2%E9%B3%B4%20%26%20%E5%BF%83%E8%90%B1%EF%BD%9C%E6%99%9A%E5%AE%B4&amp;dates=20270227T173000/20270227T203000&amp;ctz=Asia/Taipei&amp;location=%E6%98%A5%E8%80%95%E9%A4%90%E5%BB%B3%EF%BC%8C%E6%96%B0%E7%AB%B9%E7%B8%A3%E7%AB%B9%E5%8C%97%E5%B8%82%E8%8E%8A%E6%95%AC%E5%8C%97%E8%B7%AF326%E8%99%9F&amp;details=17%3A30%20%E9%96%8B%E5%A7%8B%E5%85%A5%E5%A0%B4" target="_blank" rel="noopener"><i class="fa-brands fa-google" aria-hidden="true"></i><span><b>加入 Google 日曆</b></span><i class="fa-solid fa-angle-right go" aria-hidden="true"></i></a>
+    <a class="cal-tag" id="btn-ical" href="dinner.ics?v=1"><i class="fa-brands fa-apple" aria-hidden="true"></i><span><b>加入 Apple 日曆</b></span><i class="fa-solid fa-angle-right go" aria-hidden="true"></i></a>
+  </div>
+</section>
+
+<!-- 車票 -->
+<section class="section olive" id="ticket">
+  <div class="ticket-wrap">
+    <div class="ticket tk-classic">
+      <div class="tk-main">
+        <p class="tk-top"><i class="fa-solid fa-utensils" aria-hidden="true"></i>DINNER EXPRESS</p>
+        <h3 class="tk-title">RESERVED</h3>
+        <span class="dn-seat">留給你們的位子</span>
+        <div class="tk-route">
+          <div><small>FROM</small><b>WEDDING</b></div>
+          <span class="tk-line"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+          <div><small>TO</small><b>DINNER</b></div>
+        </div>
+        <div class="tk-count dn-when">
+          <div><small>星期六</small><b>02.27</b></div>
+          <div><small>開始入場</small><b>17:30</b></div>
+        </div>
+      </div>
+      <div class="tk-stub">
+        <p>春耕餐廳<em>新竹竹北</em></p>
+        <i class="tk-bars" aria-hidden="true"></i>
+        <div class="tk-stamp" aria-hidden="true"><span>27 FEB<br>2027</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<button id="music-btn" type="button" aria-label="播放或暫停背景音樂" hidden><i class="fa-solid fa-music"></i></button>
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="bgm" src="../assets/music/bgm.mp3" loop preload="none"></audio>
+
+<script>
+"use strict";
+/* 和婚禮喜帖用同一張 Google 表單，回覆會進同一份名單 */
+(function dinnerRsvp() {
+  const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdPJSufEMpOy1VDzeTMBCIjRznHg9qB8dkvZ_j6ddlE2kZiyQ/formResponse";
+  const E = { name: "entry.201847496", phone: "entry.453564512", attend: "entry.10763279", guests: "entry.98565222", note: "entry.1309360783",
+    mode: "entry.1370229732", invite: "entry.1390282708", ride: "entry.1235018707", comp: "entry.1737663782" };
+  /* 只有正式網址會真的送出；預覽或本機測試不會寫進表單 */
+  const LIVE = location.hostname === "jimmyshenny.github.io";
+  const $ = (id) => document.getElementById(id);
+  const form = $("rsvp-form"), stage = $("tag-stage");
+  const val = (n) => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+  let count = 1;
+
+  const refresh = () => {
+    /* 選「這次沒辦法」就不用再填人數和交通，只留「想和我們說的話」 */
+    const j = val("join");
+    $("more").hidden = j !== "yes";
+    $("note-fld").hidden = !j;
+    $("note-lbl").textContent = j === "yes" ? "想和我們說的話（飲食需求）" : "想和我們說的話";
+    $("g-count").textContent = count;
+    $("comp-fld").hidden = count < 2;
+    form.querySelectorAll("input[type=radio]").forEach((r) => r.parentElement.classList.toggle("on", r.checked));
+  };
+  form.addEventListener("change", (e) => { const p = $("e-" + e.target.name); if (p) p.textContent = ""; refresh(); });
+  $("rsvp-name").addEventListener("input", () => { $("e-name").textContent = ""; });
+  $("g-minus").addEventListener("click", () => { count = Math.max(1, count - 1); refresh(); });
+  $("g-plus").addEventListener("click", () => { count = Math.min(6, count + 1); refresh(); });
+  refresh();
+
+  const data = () => ({ name: $("rsvp-name").value.trim(), yes: val("join") === "yes", join: val("join"), go: val("go"), count,
+    comp: count > 1 ? $("rsvp-comp").value.trim() : "", note: $("rsvp-note").value.trim() });
+
+  const show = (which) => {
+    form.hidden = $("rsvp-sub").hidden = which !== "form";
+    $("rsvp-review").hidden = which !== "review";
+    $("rsvp-done").hidden = which !== "done";
+    $("rsvp-done").classList.toggle("show", which === "done");
+    stage.scrollIntoView({ behavior: "smooth", block: "start" });
+    /* Safari 內容變短後會殘留舊陰影：關掉一瞬間再開回來，強制重畫 */
+    const kick = () => { stage.style.filter = "none"; requestAnimationFrame(() => requestAnimationFrame(() => { stage.style.filter = ""; })); };
+    kick(); setTimeout(kick, 450); setTimeout(kick, 1000);
+  };
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = data();
+    $("e-name").textContent = v.name ? "" : "請填寫姓名";
+    $("e-join").textContent = v.join ? "" : "請選擇一項";
+    $("e-go").textContent = !v.yes || v.go ? "" : "請選擇一項";
+    const bad = !v.name ? "e-name" : !v.join ? "e-join" : v.yes && !v.go ? "e-go" : "";
+    if (bad) { $(bad).scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    const text = (n) => form.querySelector(`input[name="${n}"]:checked`).parentElement.textContent.trim();
+    const rows = [["姓名", v.name], ["是否一起吃晚餐", text("join")]];
+    if (v.yes) {
+      rows.push(["晚餐人數", v.count + " 位"]);
+      if (v.comp) rows.push(["同行者", v.comp]);
+      rows.push(["交通協調", text("go")]);
+    }
+    if (v.note) rows.push(["想和我們說的話", v.note]);
+    const dl = $("review-list"); dl.textContent = "";
+    rows.forEach(([k, t]) => { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = t; dl.append(dt, dd); });
+    $("send-err").textContent = "";
+    show("review");
+  });
+  $("btn-edit").addEventListener("click", () => show("form"));
+  $("btn-again").addEventListener("click", () => { form.reset(); count = 1; refresh(); show("form"); });
+
+  $("btn-send").addEventListener("click", async () => {
+    const v = data(), b = new URLSearchParams(), btn = $("btn-send");
+    /* 沒辦法來晚宴時，名字後面加註記，原本的婚禮回覆（人數、開車）才不會被這一筆蓋掉 */
+    b.append(E.name, v.yes ? v.name : v.name + "（晚宴不克）");
+    b.append(E.phone, "（未填）");
+    /* 不能來吃晚餐的人還是會參加婚禮，所以一律送「出席」 */
+    b.append(E.attend, "出席");
+    b.append(E.mode, v.yes ? "出席婚禮＋家宴" : "只出席婚禮");
+    b.append(E.invite, "婚禮＋家宴");
+    if (v.yes) {
+      b.append(E.guests, String(v.count));
+      b.append(E.ride, v.go);
+      if (v.comp) b.append(E.comp, v.comp);
+    }
+    if (v.note) b.append(E.note, v.note);
+    window.__last = b.toString();
+    btn.disabled = true; btn.textContent = "送出中…"; $("send-err").textContent = "";
+    try {
+      if (LIVE) await fetch(FORM, { method: "POST", mode: "no-cors", body: b });
+      $("done-stamp").textContent = v.yes ? "SEAT RESERVED" : "RSVP RECEIVED";
+      $("done-zh").textContent = v.yes ? "太好了，我們晚餐見！" : "謝謝你們告訴我們，那我們婚禮見！";
+      $("pv").hidden = LIVE;
+      show("done");
+    } catch (err) { $("send-err").textContent = "送出失敗，請檢查網路後再試一次"; }
+    btn.disabled = false; btn.textContent = "確認送出";
+  });
+
+  /* 吊牌垂落、拍立得貼膠帶：滑到時才播放 */
+  const seen = (el, cls, th) => {
+    if (!("IntersectionObserver" in window)) return el.classList.add(cls);
+    new IntersectionObserver((es, o) => es.forEach((x) => { if (x.isIntersecting) { el.classList.add(cls); o.disconnect(); } }), { threshold: th }).observe(el);
+  };
+  seen(stage, "in", 0.12);
+  seen(document.querySelector(".scrap"), "aos-animate", 0.2);
+  document.querySelector(".hero-band").addEventListener("click", (e) => {
+    e.preventDefault();
+    $("banquet").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+})();
+
+/* Apple 日曆：LINE 內建瀏覽器打不開行事曆檔，改用 Safari 開啟 */
+(function appleCal() {
+  const a = document.getElementById("btn-ical"), t = document.getElementById("toast");
+  if (/\bLine\//i.test(navigator.userAgent)) a.href += "&openExternalBrowser=1";
+  a.addEventListener("click", (e) => {
+    if (location.hostname.endsWith("github.io") || location.hostname === "127.0.0.1") return;
+    e.preventDefault();
+    t.textContent = "預覽版不能加入 Apple 日曆，上線後就可以用";
+    t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3200);
+  });
+})();
+
+document.querySelectorAll(".map-toggle").forEach((btn) => {
+  const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  if (!panel) return;
+  btn.addEventListener("click", () => {
+    const open = !panel.classList.contains("open");
+    panel.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.classList.toggle("on", open);
+    if (open) setTimeout(() => panel.scrollIntoView({ behavior: "smooth", block: "nearest" }), 380);
+  });
+});
+
+/* ===== 背景音樂：點「開啟邀請函」後才播放；音量 12%、淡入 2.5 秒、無縫循環；右下角可隨時關閉 ===== */
+(function bgMusic() {
+  const audio = document.getElementById("bgm"), btn = document.getElementById("music-btn"), open = document.getElementById("open-btn");
+  if (!audio || !btn) return;
+  const VOLUME = 0.12;      // 預設音量（10%～15%）
+  const FADE_IN = 2.5;      // 淡入秒數
+  const FADE_OUT = 0.4;     // 關閉時的短淡出，避免「啪」一聲
+  const LOOP_START = 3.0;   // 音檔已做好交叉淡化：播到結尾後無縫接回第 3 秒
+  const LOOP_LEN = 116.6656; // 音樂本體長度（秒），不含編碼器補的空白
+  const SRC = audio.getAttribute("src");
+  let userPaused = false, playing = false, ctx = null, gain = null, buffer = null, source = null, wantPlay = false;
+  const sync = () => btn.classList.toggle("on", playing);
+  const AC = window.AudioContext || window.webkitAudioContext;
+
+  /* --- 不支援 Web Audio 的舊瀏覽器：退回 <audio>（用音量漸增模擬淡入）--- */
+  if (!AC || !window.fetch) {
+    audio.loop = true;
+    audio.addEventListener("canplay", () => { btn.hidden = false; }, { once: true });
+    audio.addEventListener("error", () => { btn.hidden = true; });
+    audio.preload = "auto"; audio.load();
+    const fadeTo = (v, sec, done) => {
+      const from = audio.volume, t0 = performance.now();
+      (function step(now) {
+        const k = Math.min(1, (now - t0) / (sec * 1000));
+        audio.volume = from + (v - from) * k;
+        if (k < 1) requestAnimationFrame(step); else if (done) done();
+      })(t0);
+    };
+    const start = () => { audio.volume = 0; audio.play().then(() => { playing = true; sync(); fadeTo(VOLUME, FADE_IN); }).catch(() => {}); };
+    const stop = () => fadeTo(0, FADE_OUT, () => { audio.pause(); playing = false; sync(); });
+    if (open) open.addEventListener("click", () => { if (!userPaused) start(); });
+    btn.addEventListener("click", () => { if (playing) { userPaused = true; stop(); } else { userPaused = false; start(); } });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) audio.pause(); else if (playing) audio.play().catch(() => {}); });
+    return;
+  }
+
+  /* --- Web Audio：取樣精準的無縫循環，iPhone 也能調音量 --- */
+  audio.removeAttribute("src"); audio.remove();
+  ctx = new AC();
+  gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination);
+
+  fetch(SRC).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then((data) => new Promise((ok, ng) => ctx.decodeAudioData(data, ok, ng)))
+    .then((buf) => { buffer = buf; btn.hidden = false; if (wantPlay) start(); })
+    .catch(() => { btn.hidden = true; });
+
+  const rampTo = (v, sec) => {
+    const now = ctx.currentTime, g = gain.gain;
+    g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(v, now + sec);
+  };
+  // 有些瀏覽器解碼後開頭會多一小段靜音，找出真正起點再設定循環點
+  const musicOffset = (buf) => {
+    const d = buf.getChannelData(0), n = Math.min(d.length, buf.sampleRate);
+    for (let i = 0; i < n; i++) if (Math.abs(d[i]) > 1e-6) return i / buf.sampleRate;
+    return 0;
+  };
+  function start() {
+    wantPlay = true;
+    if (ctx.state !== "running") ctx.resume();
+    if (!buffer) return; // 還在載入，好了會自動開始
+    if (!source) {
+      const off = musicOffset(buffer);
+      source = ctx.createBufferSource();
+      source.buffer = buffer; source.loop = true;
+      source.loopStart = off + LOOP_START;
+      source.loopEnd = Math.min(buffer.duration, off + LOOP_LEN);
+      source.connect(gain);
+      gain.gain.value = 0;
+      source.start(0, off);
+    }
+    rampTo(VOLUME, FADE_IN);
+    playing = true; sync();
+  }
+  function stop() {
+    wantPlay = false;
+    rampTo(0, FADE_OUT);
+    setTimeout(() => { if (!playing) ctx.suspend(); }, FADE_OUT * 1000 + 50);
+    playing = false; sync();
+  }
+  if (open) open.addEventListener("click", () => { if (!userPaused) start(); });
+  btn.addEventListener("click", () => { if (playing) { userPaused = true; stop(); } else { userPaused = false; start(); } });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { if (ctx.state === "running") ctx.suspend(); }
+    else if (playing) { ctx.resume(); gain.gain.value = 0; rampTo(VOLUME, 1); }
+  });
+})();
+</script>
+</body>
+</html>
