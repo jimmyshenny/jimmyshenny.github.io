@@ -26,23 +26,16 @@
 <style>
 /* 晚餐邀請頁專用：其餘外觀全部沿用喜帖的 style.css */
 #open-btn.seal3{background-image:url("../assets/envelope/seal-dinner.png?v=2")!important}
-/* 手機直向：02 27 氣球照完整入鏡，上方接深磚色放標題；寬螢幕沿用喜帖封面照 */
+/* 封面：排版、色調都沿用喜帖。手機直向用 02 27 氣球照，磚牆鋪滿整個畫面；寬螢幕沿用喜帖封面照 */
 @media (max-aspect-ratio:3/5){
-  .hero .hero-bg{background:#3f2417 url("../assets/images/photo44.jpg") right 0 bottom 46px/112% auto no-repeat;filter:none}
-  .hero .hero-bg::after{background:linear-gradient(#3f2417 max(0px,calc(100% - 46px - 168vw)),rgba(63,36,23,.5) calc(100% - 46px - 142vw),rgba(63,36,23,.06) calc(100% - 46px - 105vw),rgba(63,36,23,.04) 62%,rgba(45,25,12,.5))}
+  .hero .hero-bg{background:#5b2c1c url("hero.jpg?v=2") right 0 bottom 21px/100% auto no-repeat;
+    background-size:min(113vw,max(100vw,calc((93svh - 250px) / 1.088))) auto}
 }
-/* 較矮的畫面（LINE 內建瀏覽器、小手機）：維持三行，字和間距依畫面高度縮小，照片也縮小，標題不蓋到氣球 */
-@media (min-aspect-ratio:513/1000) and (max-aspect-ratio:3/5){
-  .hero .hero-bg{background-size:100% auto}
-  .hero .hero-bg::after{background:linear-gradient(#3f2417 max(0px,calc(100% - 46px - 150vw)),rgba(63,36,23,.5) calc(100% - 46px - 126vw),rgba(63,36,23,.06) calc(100% - 46px - 96vw),rgba(63,36,23,.04) 66%,rgba(45,25,12,.5))}
-  .hero .hero-top{top:calc(4.5% + env(safe-area-inset-top))}
-  .hero .hero-title{font-size:min(15vw,7.6svh);line-height:1.15}
-  .hero .hero-title small{margin:1svh auto}
+/* 螢幕比較矮時，標題稍微縮一點，才不會碰到氣球 */
+@media (min-aspect-ratio:57/100) and (max-aspect-ratio:3/5){
+  .hero .hero-title{font-size:min(15vw,8.2svh)}
+  .hero .hero-title small{margin:1.6svh auto}
 }
-/* 封面底部和家宴資訊都是綠底，用同款虛線分開 */
-#banquet{border-top:1px dashed rgba(246,226,173,.5)}
-.dn-photo .cal-tags{margin-top:2.4rem}
-.dn-photo{padding-top:3.4rem;padding-bottom:3.6rem}
 .scrap .pol img.dusk{object-position:50% 74%}
 .dn-seat{display:block;margin:.55rem 0 0;font:600 1.3rem/1.4 "Noto Serif TC",serif;letter-spacing:.14em;color:var(--olive-dark)}
 .ticket .tk-count.dn-when{grid-template-columns:repeat(2,minmax(0,1fr))}
